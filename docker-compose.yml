@@ -1,0 +1,38 @@
+services:
+  postgres:
+    container_name: usuario_db_dsv
+    image: bitnami/postgresql:latest
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRESQL_USERNAME: docker
+      POSTGRESQL_PASSWORD: docker
+      POSTGRESQL_DATABASE: usuario_db_dsv
+    volumes:
+      - usuario-volume-dsv:/bitnami/postgresql
+    networks:
+      - uni-academic-net
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq_dsv
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+    volumes:
+      - rabbitmq-volume-dsv:/var/lib/rabbitmq
+    networks:
+      - uni-academic-net
+
+volumes:
+  usuario-volume-dsv:
+    external: true
+  rabbitmq-volume-dsv:
+    external: true
+
+networks:
+  uni-academic-net:
+    driver: bridge
+    external: true
