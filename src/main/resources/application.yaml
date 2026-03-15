@@ -1,3 +1,16 @@
 spring:
   application:
     name: ms-usuario
+  datasource:
+    url: jdbc:postgresql://localhost:5432/usuario_db_dsv
+    username: docker
+    password: docker
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
+server:
+  port: 8080
