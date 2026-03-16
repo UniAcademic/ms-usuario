@@ -3,6 +3,7 @@ package br.com.uniacademic.msusuario.model;
 import br.com.uniacademic.msusuario.util.IdUtils;
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -18,7 +19,7 @@ public class Role {
     private String role;
 
     @Column(name = "UCR_DESCRICAO", nullable = false, length = 500)
-    private String desricao;
+    private String descricao;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -30,20 +31,19 @@ public class Role {
 
     protected Role(){}
 
-    protected Role(String id, String role, String desricao, Set<Acesso> acessos){
+    protected Role(String id, String role, String descricao){
         this.id = id;
         this.role = role;
-        this.desricao = desricao;
-        this.acessos = acessos;
+        this.descricao = descricao;
+        this.acessos = new HashSet<>();
     }
 
     public static Role novo(
             final String role,
-            final String desricao,
-            final Set<Acesso> acessos
+            final String desricao
     ){
         String id = IdUtils.gerarUUID();
-        return new Role(id, role, desricao, acessos);
+        return new Role(id, role, desricao);
     }
 
     public String getId() {
@@ -54,8 +54,8 @@ public class Role {
         return role;
     }
 
-    public String getDesricao() {
-        return desricao;
+    public String getDescricao() {
+        return descricao;
     }
 
     @Override

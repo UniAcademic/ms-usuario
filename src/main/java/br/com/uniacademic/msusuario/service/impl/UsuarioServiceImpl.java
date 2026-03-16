@@ -1,8 +1,60 @@
 package br.com.uniacademic.msusuario.service.impl;
 
+import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
+import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
+
+import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
+import br.com.uniacademic.msusuario.model.Role;
+import br.com.uniacademic.msusuario.model.Usuario;
+import br.com.uniacademic.msusuario.repository.RoleRepository;
+import br.com.uniacademic.msusuario.repository.UsuarioRepository;
 import br.com.uniacademic.msusuario.service.UsuarioService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Set;
+
 @Service
+@RequiredArgsConstructor
 public class UsuarioServiceImpl implements UsuarioService {
+
+    private final UsuarioRepository usuarioRepository;
+    private final RoleRepository roleRepository;
+
+    @Override
+    public UsuarioResponse criar(final CreateUsuarioRequest dto) {
+        Role role = this.roleRepository.findByRole(dto.tipoUsuario().getRoleId())
+                .orElseThrow(() -> new RuntimeException("Role não encontrada"));
+
+        Usuario usuario = Usuario.novo(
+                dto.matricula(), dto.senha(), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(), Set.of(role));
+
+        this.usuarioRepository.save(usuario);
+        return UsuarioResponse.with(usuario);
+    }
+
+    public UsuarioResponse buscarPorMatricula(final String matricula) {
+        return this.usuarioRepository.findByMatricula(matricula)
+                .map(UsuarioResponse::with)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+    }
+
+    public UsuarioResponse buscarPorId(final String id) {
+        return this.usuarioRepository.findById(id)
+                .map(UsuarioResponse::with)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+    }
+
+    public List<UsuarioResponse> buscarTodos() {
+        List<Usuario> usuarios = this.usuarioRepository.findAll();
+
+        if (usuarios.isEmpty()){
+            throw  new RuntimeException("Nenhum usuário encontrado");
+        }
+        return usuarios.stream()
+                .map(UsuarioResponse::with)
+                .toList();
+    }
+
 }

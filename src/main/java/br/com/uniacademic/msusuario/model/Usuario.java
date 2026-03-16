@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.model;
 
+import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
 import br.com.uniacademic.msusuario.util.IdUtils;
 import jakarta.persistence.*;
 
@@ -30,6 +31,10 @@ public class Usuario {
     @Column(name = "UCU_NOME", nullable = false, length = 254)
     private String nome;
 
+    @Column(name = "UCU_TIPO_USUARIO", nullable = false, length = 50)
+    @Enumerated(EnumType.STRING)
+    private TipoUsuario tipoUsuario;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "UC_USER_ROLE",
@@ -43,13 +48,14 @@ public class Usuario {
 
     protected Usuario(){}
 
-    protected Usuario(String id, String matricula, String senha, String email, String celular, String nome, Instant dataCriacao, Set<Role> roles) {
+    protected Usuario(String id, String matricula, String senha, String email, String celular, String nome, Instant dataCriacao, TipoUsuario tipoUsuario, Set<Role> roles) {
         this.id = id;
         this.matricula = matricula;
         this.senha = senha;
         this.email = email;
         this.celular = celular;
         this.nome = nome;
+        this.tipoUsuario = tipoUsuario;
         this.dataCriacao = dataCriacao;
         this.roles = roles;
     }
@@ -60,10 +66,11 @@ public class Usuario {
             final String email,
             final String celular,
             final String nome,
+            final TipoUsuario tipoUsuario,
             final Set<Role> roles
     ){
         String id = IdUtils.gerarUUID();
-        return new Usuario(id, matricula, senha, email, celular, nome, Instant.now(), roles);
+        return new Usuario(id, matricula, senha, email, celular, nome, Instant.now(),tipoUsuario, roles);
     }
 
     public String getId() {

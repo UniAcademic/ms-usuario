@@ -1,0 +1,48 @@
+package br.com.uniacademic.msusuario.service.impl;
+
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
+import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
+import br.com.uniacademic.msusuario.model.Acesso;
+import br.com.uniacademic.msusuario.repository.AcessoRepository;
+import br.com.uniacademic.msusuario.service.AcessoService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AcessoServiceImpl implements AcessoService {
+
+    private final AcessoRepository acessoRepository;
+
+    @Override
+    public AcessoResponse buscarPorId(final String id) {
+        return this.acessoRepository.findById(id)
+                .map(AcessoResponse::with)
+                .orElseThrow(() -> new RuntimeException("Acesso não encontrado")
+        );
+    }
+
+    @Override
+    public AcessoResponse buscarPorAcesso(final String acesso) {
+        return this.acessoRepository.findByAcesso(acesso)
+                .map(AcessoResponse::with)
+                .orElseThrow(() -> new RuntimeException("Acesso não encontrado")
+        );
+    }
+
+    @Override
+    public List<AcessoResponse> buscarTodos() {
+        return this.acessoRepository.findAll().stream()
+                .map(AcessoResponse::with)
+                .toList();
+    }
+
+    @Override
+    public AcessoResponse criar(final CreateAcessoRequest dto) {
+        Acesso acesso = Acesso.novo(dto.acesso(), dto.descricao());
+        return AcessoResponse.with(this.acessoRepository.save(acesso));
+    }
+}

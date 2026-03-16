@@ -20,14 +20,14 @@ public class Acesso {
     private String acesso;
 
     @Column(name = "UCA_DESCRICAO", nullable = false, length = 500)
-    private String desricao;
+    private String descricao;
 
     protected Acesso(){}
 
-    protected Acesso(String id, String acesso, String desricao) {
+    protected Acesso(String id, String acesso, String descricao) {
         this.id = id;
         this.acesso = acesso;
-        this.desricao = desricao;
+        this.descricao = descricao;
     }
 
     public static Acesso novo(
@@ -46,8 +46,8 @@ public class Acesso {
         return acesso;
     }
 
-    public String getDesricao() {
-        return desricao;
+    public String getDescricao() {
+        return descricao;
     }
 
     @Override

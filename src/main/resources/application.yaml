@@ -2,13 +2,13 @@ spring:
   application:
     name: ms-usuario
   datasource:
-    url: jdbc:postgresql://localhost:5432/usuario_db_dsv
-    username: docker
-    password: docker
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/usuario_db_dsv}
+    username: ${DB_USERNAME:docker}
+    password: ${DB_PASSWORD:docker}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: true
     open-in-view: false
 
