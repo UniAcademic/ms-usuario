@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller.dto.usuario;
 
 import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record CreateUsuarioRequest(
         String matricula,
@@ -8,6 +9,6 @@ public record CreateUsuarioRequest(
         String email,
         String celular,
         String nome,
-        TipoUsuario tipoUsuario
+        @JsonProperty("tipo_usuario") TipoUsuario tipoUsuario
 ) {
 }

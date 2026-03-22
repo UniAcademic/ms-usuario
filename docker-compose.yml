@@ -1,17 +1,4 @@
 services:
-  postgres:
-    container_name: usuario_db_dsv
-    image: bitnami/postgresql:latest
-    ports:
-      - "5432:5432"
-    environment:
-      POSTGRESQL_USERNAME: docker
-      POSTGRESQL_PASSWORD: docker
-      POSTGRESQL_DATABASE: usuario_db_dsv
-    volumes:
-      - usuario-volume-dsv:/bitnami/postgresql
-    networks:
-      - uni-academic-net
   rabbitmq:
     image: rabbitmq:3-management
     container_name: rabbitmq_dsv
@@ -27,8 +14,6 @@ services:
       - uni-academic-net
 
 volumes:
-  usuario-volume-dsv:
-    external: true
   rabbitmq-volume-dsv:
     external: true
 
