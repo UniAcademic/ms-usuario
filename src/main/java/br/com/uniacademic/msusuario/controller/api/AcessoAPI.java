@@ -51,6 +51,6 @@ public interface AcessoAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = AcessoResponse.class)))
             }
     )
-    @GetMapping(value = "/{acesso}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/acesso/{acesso}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<AcessoResponse> buscarPorAcesso(@PathVariable String acesso);
 }

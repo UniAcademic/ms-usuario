@@ -26,7 +26,7 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public RoleResponse buscarPorRole(final String role) {
-        return this.roleRepository.findByRole(role)
+        return this.roleRepository.findByRole(role.toUpperCase())
                 .map(RoleResponse::with)
                 .orElseThrow(() -> new RuntimeException("Role não encontrada")
         );

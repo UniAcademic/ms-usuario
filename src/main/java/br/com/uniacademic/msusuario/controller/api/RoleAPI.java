@@ -51,6 +51,6 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
-    @GetMapping(value = "/{role}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/role/{role}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<RoleResponse> buscarPorRole(@PathVariable String role);
 }
