@@ -21,7 +21,7 @@ public class Role {
     @Column(name = "UCR_DESCRICAO", nullable = false, length = 500)
     private String descricao;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "UC_ROLE_ACESSO",
             joinColumns = @JoinColumn(name = "USRA_ROLE_ID", referencedColumnName = "UCR_ID", table = "UC_ROLE"),
@@ -31,7 +31,7 @@ public class Role {
 
     protected Role(){}
 
-    protected Role(String id, String role, String descricao){
+    protected Role(final String id, final String role, final String descricao){
         this.id = id;
         this.role = role;
         this.descricao = descricao;
@@ -56,6 +56,10 @@ public class Role {
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public void adicionarAcesso(final Acesso acesso) {
+        this.acessos.add(acesso);
     }
 
     @Override

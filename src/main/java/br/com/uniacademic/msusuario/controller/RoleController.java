@@ -41,4 +41,10 @@ public class RoleController implements RoleAPI {
         RoleResponse response = this.roleService.buscarPorRole(role);
         return ResponseEntity.ok(response);
     }
+
+    @Override
+    public ResponseEntity<Void> vincularAcesso(final String role, final String acesso) {
+        this.roleService.vincularAcesso(role, acesso);
+        return ResponseEntity.noContent().build();
+    }
 }
