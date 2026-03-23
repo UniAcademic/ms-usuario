@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -24,11 +25,14 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public UsuarioResponse criar(final CreateUsuarioRequest dto) {
-        Role role = this.roleRepository.findByRole(dto.tipoUsuario().getRoleId())
-                .orElseThrow(() -> new RuntimeException("Role não encontrada"));
+
+        Set<Role> roles =  dto.roles().stream()
+                .map(role -> roleRepository.findByRole(role.nome().toUpperCase())
+                        .orElseThrow(()-> new RuntimeException("role não encontrada: "+ role.nome())))
+                .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(
-                dto.matricula(), dto.senha(), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(), Set.of(role));
+                dto.matricula(), dto.senha(), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
 
         this.usuarioRepository.save(usuario);
         return UsuarioResponse.with(usuario);
