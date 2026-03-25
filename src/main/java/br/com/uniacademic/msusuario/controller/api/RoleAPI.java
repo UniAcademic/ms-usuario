@@ -51,6 +51,15 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
-    @GetMapping(value = "/nome/{role}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/role/{role}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<RoleResponse> buscarPorRole(@PathVariable String role);
+
+    @Operation(summary = "Busca role por string da role.", description = "Busca uma role por string da role no sistema.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Busca realizada com sucesso.",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
+            }
+    )
+    @PatchMapping("/{role}/acesso/{acesso}")
+    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @PathVariable String acesso);
 }
