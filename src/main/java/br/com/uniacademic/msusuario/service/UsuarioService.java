@@ -12,4 +12,6 @@ public interface UsuarioService {
     UsuarioResponse buscarPorMatricula(String matricula);
 
     List<UsuarioResponse>buscarTodos();
+
+    UsuarioResponse buscarPorId(String id);
 }
