@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -17,20 +18,27 @@ public class UsuarioController implements UsuarioAPI {
     private final UsuarioService usuarioService;
 
     @Override
-    public ResponseEntity<UsuarioResponse> criar(@RequestBody CreateUsuarioRequest request) {
-        UsuarioResponse respons = usuarioService.criar(request);
-        return ResponseEntity.status(201).body(respons);
+    public ResponseEntity<UsuarioResponse> criar(CreateUsuarioRequest request) {
+        UsuarioResponse respons = this.usuarioService.criar(request);
+        return ResponseEntity.created(URI.create("/api/v1/usuarios/" + respons.id())).body(respons);
     }
 
-    @GetMapping("/{matricula}")
-    public ResponseEntity<UsuarioResponse> buscarPorMatricula(@PathVariable String matricula) {
-       UsuarioResponse response = usuarioService.buscarPorMatricula(matricula);
+    @Override
+    public ResponseEntity<UsuarioResponse> buscarPorMatricula(String matricula) {
+       UsuarioResponse response = this.usuarioService.buscarPorMatricula(matricula);
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping
+    @Override
     public ResponseEntity <List<UsuarioResponse>> buscarTodos() {
-        List<UsuarioResponse> list = usuarioService.buscarTodos();
+        List<UsuarioResponse> list = this.usuarioService.buscarTodos();
         return ResponseEntity.ok(list);
     }
+
+    @Override
+    public ResponseEntity<UsuarioResponse> buscarPorId(final String id){
+        UsuarioResponse response = this.usuarioService.buscarPorId(id);
+        return ResponseEntity.ok(response);
+    }
+
 }

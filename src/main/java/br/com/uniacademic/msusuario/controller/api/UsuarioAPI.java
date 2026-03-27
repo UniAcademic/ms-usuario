@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
 
 @RequestMapping("/api/v1/usuarios")
 public interface UsuarioAPI {
@@ -52,7 +53,7 @@ public interface UsuarioAPI {
                     )
             }
     )
-    @GetMapping(value = "/{matricula}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/matricula/{matricula}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponse> buscarPorMatricula(@PathVariable String matricula);
 
     @Operation(
@@ -71,4 +72,21 @@ public interface UsuarioAPI {
     )
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<List<UsuarioResponse>> buscarTodos();
+
+    @Operation(
+            summary = "Buscar usuário por ID",
+            description = "Retorna o usuário correspondente ao ID informado.",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Usuário encontrado com sucesso",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = UsuarioResponse.class)
+                            )
+                    )
+            }
+    )
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable String id);
 }
