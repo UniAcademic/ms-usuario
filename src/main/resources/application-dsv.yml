@@ -1,0 +1,29 @@
+spring:
+  banner:
+    location: classpath:/templates/banner-dsv.txt
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/usuario_db_dsv}
+    username: ${DB_USERNAME:docker}
+    password: ${DB_PASSWORD:docker}
+    driver-class-name: org.postgresql.Driver
+    #hikari:
+      #maximum-pool-size: 5
+      #minimum-idle: 2
+      #connection-timeout: 20000
+      #idle-timeout: 300000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+uc:
+  auth:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration-time: ${JWT_EXPIRATION_TIME:1800000}
