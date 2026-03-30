@@ -17,6 +17,8 @@ public final class UrlUtils {
             PathPatternRequestMatcher.withDefaults()
                     .matcher("/v3/api-docs/**"),
             PathPatternRequestMatcher.withDefaults()
-                    .matcher("/swagger-ui/**")
+                    .matcher("/swagger-ui/**"),
+            PathPatternRequestMatcher.withDefaults()
+                    .matcher("/swagger-ui.html")
     );
 }

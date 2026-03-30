@@ -10,6 +10,7 @@ import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.repository.UsuarioRepository;
 import br.com.uniacademic.msusuario.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,6 +23,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UsuarioResponse criar(final CreateUsuarioRequest dto) {
@@ -32,7 +34,7 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(
-                dto.matricula(), dto.senha(), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
+                dto.matricula(), passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
 
         this.usuarioRepository.save(usuario);
         return UsuarioResponse.with(usuario);
