@@ -16,13 +16,14 @@ public class CustomAuthentication implements Authentication {
 
     public CustomAuthentication(final Usuario usuario) {
         this.usuario = usuario;
-        this.authenticated = false;
+        this.authenticated = true;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return this.usuario.getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority(role.getRole()))
+                .flatMap(role -> role.getAcessos().stream())
+                .map(acesso -> new SimpleGrantedAuthority(acesso.getAcesso()))
                 .toList();
     }
 

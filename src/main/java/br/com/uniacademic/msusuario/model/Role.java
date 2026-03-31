@@ -3,6 +3,7 @@ package br.com.uniacademic.msusuario.model;
 import br.com.uniacademic.msusuario.util.IdUtils;
 import jakarta.persistence.*;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -56,6 +57,10 @@ public class Role {
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public Set<Acesso> getAcessos() {
+        return acessos != null ? Collections.unmodifiableSet(acessos) : Collections.emptySet();
     }
 
     public void adicionarAcesso(final Acesso acesso) {

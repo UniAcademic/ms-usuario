@@ -1,7 +1,7 @@
 package br.com.uniacademic.msusuario.service.impl;
 
 
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginInput;
+import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
 import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
 import br.com.uniacademic.msusuario.security.JwtUtils;
 import br.com.uniacademic.msusuario.service.AuthLoginService;
@@ -18,7 +18,7 @@ public class AuthLoginServiceImpl implements AuthLoginService {
     private final AuthenticationManager authenticationManager;
     private final JwtUtils jwtUtils;
 
-    public AuthLoginResponse execute(AuthLoginInput input){
+    public AuthLoginResponse execute(AuthLoginRequest input){
         Authentication  authentication =
                 authenticationManager.authenticate(
                         new UsernamePasswordAuthenticationToken(

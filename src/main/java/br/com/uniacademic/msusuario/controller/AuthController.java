@@ -1,7 +1,7 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.api.AuthAPI;
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginInput;
+import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
 import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
 import br.com.uniacademic.msusuario.service.AuthLoginService;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ public class AuthController implements AuthAPI {
     private final AuthLoginService authLoginService;
 
     @Override
-    public ResponseEntity<AuthLoginResponse> login(AuthLoginInput request) {
+    public ResponseEntity<AuthLoginResponse> login(AuthLoginRequest request) {
         AuthLoginResponse response = this.authLoginService.execute(request);
         return ResponseEntity.ok(response);
     }

@@ -23,7 +23,7 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
         String username = authentication.getName();
         String passwordInput = authentication.getCredentials().toString();
 
-        Usuario usuario = this.usuarioRepository.findByMatricula(username)
+        Usuario usuario = this.usuarioRepository.findByMatriculaComAcessos(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Matricula ou senha incorretos."));
 
         boolean correctPassword = this.passwordEncoder.matches(passwordInput, usuario.getSenha());

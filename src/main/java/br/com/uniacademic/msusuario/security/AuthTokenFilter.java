@@ -33,13 +33,14 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             String jwt = parseJwt(request);
             if (StringUtils.hasText(jwt) && this.jwtUtils.validateToken(jwt)){
                 String username = this.jwtUtils.getUsernameFromToken(jwt);
-                Usuario usuario = this.usuarioRepository.findByMatricula(username)
+                Usuario usuario = this.usuarioRepository.findByMatriculaComAcessos(username)
                         .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado"));
-                List<SimpleGrantedAuthority> roles = usuario.getRoles().stream()
-                        .map(role -> new SimpleGrantedAuthority(role.getId()))
+                List<SimpleGrantedAuthority> authorities = usuario.getRoles().stream()
+                        .flatMap(role -> role.getAcessos().stream())
+                        .map(acesso -> new SimpleGrantedAuthority(acesso.getAcesso()))
                         .toList();
 
-                var auth = new UsernamePasswordAuthenticationToken(usuario, null, roles);
+                var auth = new UsernamePasswordAuthenticationToken(usuario, null, authorities);
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
             filterChain.doFilter(request, response);

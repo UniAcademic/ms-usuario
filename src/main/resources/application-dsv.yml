@@ -19,9 +19,6 @@ spring:
       hibernate:
         format_sql: true
 
-server:
-  port: 8080
-
 uc:
   auth:
     jwt:

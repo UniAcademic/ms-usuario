@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.controller.api;
 
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginInput;
+import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
 import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
@@ -20,6 +20,6 @@ public interface AuthAPI {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     ResponseEntity<AuthLoginResponse> login(
-            @RequestBody AuthLoginInput request
+            @RequestBody AuthLoginRequest request
     );
 }

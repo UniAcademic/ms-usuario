@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.security;
 
 import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
+import br.com.uniacademic.msusuario.model.Role;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -34,8 +35,12 @@ public class JwtUtils {
 
     public AuthLoginResponse generateTokenForUser(Authentication authentication){
         CustomAuthentication principal = (CustomAuthentication) authentication;
-        List<String> roles = principal.getAuthorities()
-                .stream()
+
+        List<String> roles = principal.getUsuario().getRoles().stream()
+                .map(Role::getRole)
+                .toList();
+
+        List<String> authorities = principal.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .toList();
 
@@ -46,6 +51,7 @@ public class JwtUtils {
                 .subject(principal.getName())
                 .claim("id", principal.getUsuario().getId())
                 .claim("roles", roles)
+                .claim("authorities", authorities)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(validity))
                 .signWith(this.secretKey)

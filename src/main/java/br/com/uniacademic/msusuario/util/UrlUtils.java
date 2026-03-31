@@ -13,6 +13,10 @@ public final class UrlUtils {
     public static final List<RequestMatcher> PUBLIC_ENDPOINTS = List.of(
             PathPatternRequestMatcher.withDefaults()
                     .matcher(HttpMethod.POST, "/api/v1/auth/login"),
+            PathPatternRequestMatcher.withDefaults()
+                    .matcher(HttpMethod.POST, "/api/v1/usuarios/**"),
+            PathPatternRequestMatcher.withDefaults()
+                    .matcher(HttpMethod.PATCH, "/api/v1/roles/**"),
 
             PathPatternRequestMatcher.withDefaults()
                     .matcher("/v3/api-docs/**"),

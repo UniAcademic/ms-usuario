@@ -19,8 +19,8 @@ public class UsuarioController implements UsuarioAPI {
 
     @Override
     public ResponseEntity<UsuarioResponse> criar(CreateUsuarioRequest request) {
-        UsuarioResponse respons = this.usuarioService.criar(request);
-        return ResponseEntity.created(URI.create("/api/v1/usuarios/" + respons.id())).body(respons);
+        UsuarioResponse response = this.usuarioService.criar(request);
+        return ResponseEntity.created(URI.create("/api/v1/usuarios/" + response.id())).body(response);
     }
 
     @Override
@@ -40,5 +40,4 @@ public class UsuarioController implements UsuarioAPI {
         UsuarioResponse response = this.usuarioService.buscarPorId(id);
         return ResponseEntity.ok(response);
     }
-
 }
