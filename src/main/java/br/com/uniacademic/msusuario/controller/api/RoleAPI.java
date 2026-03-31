@@ -2,6 +2,7 @@ package br.com.uniacademic.msusuario.controller.api;
 
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -60,6 +61,6 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
-    @PatchMapping("/{role}/acesso/{acesso}")
-    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @PathVariable String acesso);
+    @PatchMapping("/{role}/acessos")
+    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody VincularAcessosRequest acessos);
 }

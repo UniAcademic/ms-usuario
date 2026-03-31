@@ -3,10 +3,7 @@ package br.com.uniacademic.msusuario.model;
 import br.com.uniacademic.msusuario.util.IdUtils;
 import jakarta.persistence.*;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 @Entity(name = "Role")
 @Table(name = "UC_ROLE")
@@ -63,8 +60,8 @@ public class Role {
         return acessos != null ? Collections.unmodifiableSet(acessos) : Collections.emptySet();
     }
 
-    public void adicionarAcesso(final Acesso acesso) {
-        this.acessos.add(acesso);
+    public void adicionarAcessos(final List<Acesso> acessos) {
+        this.acessos.addAll(acessos);
     }
 
     @Override

@@ -2,6 +2,7 @@ package br.com.uniacademic.msusuario.service.impl;
 
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
 import br.com.uniacademic.msusuario.model.Role;
 import br.com.uniacademic.msusuario.repository.AcessoRepository;
@@ -51,12 +52,15 @@ public class RoleServiceImpl implements RoleService {
 
     @Transactional
     @Override
-    public void vincularAcesso(final String roleInput, final String acessoInput) {
+    public void vincularAcessos(final String roleInput, VincularAcessosRequest dto) {
         Role role = this.roleRepository.findByRole(roleInput.toUpperCase())
                 .orElseThrow(() -> new RuntimeException("Role não encontrada"));
-        Acesso acesso = this.acessoRepository.findByAcesso(acessoInput.toUpperCase())
-                .orElseThrow();
-        role.adicionarAcesso(acesso);
+        List<Acesso> acessos = dto.acessos().stream()
+                .map(acesso -> this.acessoRepository.findByAcesso(acesso.toUpperCase())
+                        .orElseThrow(() -> new RuntimeException("Acesso não encontrado")))
+                .toList();
+
+        role.adicionarAcessos(acessos);
         this.roleRepository.save(role);
     }
 }
