@@ -62,7 +62,8 @@ public class JwtUtils {
                 Boolean.TRUE,
                 now,
                 validity,
-                jwt
+                jwt,
+                null
         );
     }
 
