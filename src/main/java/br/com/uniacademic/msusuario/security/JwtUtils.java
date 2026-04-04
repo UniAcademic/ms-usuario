@@ -1,6 +1,5 @@
 package br.com.uniacademic.msusuario.security;
 
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
 import br.com.uniacademic.msusuario.model.Role;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
@@ -20,10 +19,10 @@ import java.util.List;
 @Component
 public class JwtUtils {
 
-    @Value("${uc.auth.jwt.secret}")
+    @Value("${uc.auth.access-token.secret}")
     private String jwtSecret;
 
-    @Value("${uc.auth.jwt.expiration-time}")
+    @Value("${uc.auth.access-token.expiration-time}")
     private Long jwtExpirationTime;
 
     private SecretKey secretKey;
@@ -33,7 +32,7 @@ public class JwtUtils {
         this.secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(this.jwtSecret));
     }
 
-    public AuthLoginResponse generateTokenForUser(Authentication authentication){
+    public String generateTokenForUser(Authentication authentication){
         CustomAuthentication principal = (CustomAuthentication) authentication;
 
         List<String> roles = principal.getUsuario().getRoles().stream()
@@ -47,7 +46,7 @@ public class JwtUtils {
         Instant now = Instant.now();
         Instant validity = now.plusMillis(this.jwtExpirationTime);
 
-        String jwt = Jwts.builder()
+        return Jwts.builder()
                 .subject(principal.getName())
                 .claim("id", principal.getUsuario().getId())
                 .claim("roles", roles)
@@ -56,15 +55,6 @@ public class JwtUtils {
                 .expiration(Date.from(validity))
                 .signWith(this.secretKey)
                 .compact();
-
-        return new AuthLoginResponse(
-                principal.getName(),
-                Boolean.TRUE,
-                now,
-                validity,
-                jwt,
-                null
-        );
     }
 
     public String getUsernameFromToken(final String token){

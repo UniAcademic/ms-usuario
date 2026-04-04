@@ -19,9 +19,10 @@ spring:
       hibernate:
         format_sql: true
 
-
 uc:
   auth:
-    jwt:
+    access-token:
       secret: ${JWT_SECRET}
-      expiration-time: ${JWT_EXPIRATION_TIME:1800000}
+      expiration-time: 1800000
+    refresh-token:
+      expiration-time: 604800000
