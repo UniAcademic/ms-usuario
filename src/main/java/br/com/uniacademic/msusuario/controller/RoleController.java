@@ -3,6 +3,7 @@ package br.com.uniacademic.msusuario.controller;
 import br.com.uniacademic.msusuario.controller.api.RoleAPI;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -43,8 +44,8 @@ public class RoleController implements RoleAPI {
     }
 
     @Override
-    public ResponseEntity<Void> vincularAcesso(final String role, final String acesso) {
-        this.roleService.vincularAcesso(role, acesso);
+    public ResponseEntity<Void> vincularAcesso(final String role, final VincularAcessosRequest request) {
+        this.roleService.vincularAcessos(role, request);
         return ResponseEntity.noContent().build();
     }
 }

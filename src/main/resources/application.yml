@@ -1,0 +1,15 @@
+spring:
+  profiles:
+    active: ${SPRING_PROFILE:dsv}
+  application:
+    name: "@project.artifactId@"
+    version: "@project.version@"
+  banner:
+    location: classpath:/templates/banner.txt
+  jpa:
+    open-in-view: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /ms-usuario/
