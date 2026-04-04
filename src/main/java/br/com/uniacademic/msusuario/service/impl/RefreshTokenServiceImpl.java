@@ -70,8 +70,10 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     }
 
     private String gerarTokenOpaco() {
-        byte[] bytes = new byte[48];
+        byte[] bytes = new byte[191];
         SECURE_RANDOM.nextBytes(bytes);
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        return Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(bytes);
     }
 }

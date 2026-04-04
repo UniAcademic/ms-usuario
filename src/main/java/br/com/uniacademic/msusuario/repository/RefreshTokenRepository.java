@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
+import java.time.Instant;
 import java.util.Optional;
 
 public interface RefreshTokenRepository extends JpaRepository<RefreshToken, String> {
@@ -21,4 +22,11 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Stri
     @Modifying
     @Query("UPDATE RefreshToken rt SET rt.revogado = true WHERE rt.usuario.id = :usuarioId AND rt.revogado = false")
     void revogarTodosDoUsuario(String usuarioId);
+
+    @Modifying
+    @Query("""
+        DELETE FROM RefreshToken rt
+        WHERE rt.revogado = true OR rt.expiracao < :agora
+    """)
+    int deletarRevogadosEExpirados(Instant agora);
 }

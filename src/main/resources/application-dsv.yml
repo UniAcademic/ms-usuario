@@ -26,3 +26,4 @@ uc:
       expiration-time: 1800000
     refresh-token:
       expiration-time: 604800000
+      cleanup-cron: "0 0 0 * * *"

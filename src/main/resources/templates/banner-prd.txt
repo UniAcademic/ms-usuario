@@ -16,6 +16,8 @@
 ===========================================================================================================================================================================
 | Projeto : ${spring.application.name}
 | Versão  : ${application.version}
-| Profile : ${spring.profiles.active:default
-| Path    : ${server.servlet.context-path:/}
+| Java    : ${java.version}
+| Profile : ${spring.profiles.active}
+| Path    : ${server.servlet.context-path}
+| Porta   : ${server.port}
 ===========================================================================================================================================================================
