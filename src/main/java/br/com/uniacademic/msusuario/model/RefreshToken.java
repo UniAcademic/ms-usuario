@@ -1,76 +1,91 @@
 package br.com.uniacademic.msusuario.model;
 
+import br.com.uniacademic.msusuario.util.IdUtils;
 import jakarta.persistence.*;
-import lombok.Builder;
 
 import java.time.Instant;
+import java.util.Objects;
 
-@Builder
-@Entity
+@Entity(name = "RefreshToken")
+@Table(name = "UC_REFRESH_TOKEN")
 public class RefreshToken {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "UCRT_ID", nullable = false, length = 32)
     private String id;
-    @Column(unique = true)
+
+    @Column(name = "UCRT_TOKEN", nullable = false, unique = true, length = 64)
     private String token;
 
-    private Instant expiration;
-
-    private boolean revoked;
-
-    @ManyToOne
-    @JoinColumn(name = "usuario_ucu_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "UCRT_USUARIO_ID", referencedColumnName = "UCU_ID", nullable = false)
     private Usuario usuario;
 
-    public RefreshToken() {
-    }
+    @Column(name = "UCRT_EXPIRACAO", nullable = false)
+    private Instant expiracao;
 
-    public RefreshToken(String id, String token, Instant expiration, boolean revoked, Usuario usuario) {
+    @Column(name = "UCRT_REVOGADO", nullable = false)
+    private boolean revogado;
+
+    @Column(name = "UCRT_DATA_CRIACAO", nullable = false)
+    private Instant dataCriacao;
+
+    protected RefreshToken() {}
+
+    protected RefreshToken(final String id, final String token, final Usuario usuario, final Instant expiracao) {
         this.id = id;
         this.token = token;
-        this.expiration = expiration;
-        this.revoked = revoked;
         this.usuario = usuario;
+        this.expiracao = expiracao;
+        this.revogado = false;
+        this.dataCriacao = Instant.now();
+    }
+
+    public static RefreshToken novo(final String token, final Usuario usuario, final Instant expiracao) {
+        return new RefreshToken(IdUtils.gerarUUID(), token, usuario, expiracao);
+    }
+
+    public void revogar() {
+        this.revogado = true;
+    }
+
+    public boolean isExpirado() {
+        return Instant.now().isAfter(this.expiracao);
     }
 
     public String getId() {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getToken() {
         return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
-    }
-
-    public Instant getExpiration() {
-        return expiration;
-    }
-
-    public void setExpiration(Instant expiration) {
-        this.expiration = expiration;
-    }
-
-    public boolean isRevoked() {
-        return revoked;
-    }
-
-    public void setRevoked(boolean revoked) {
-        this.revoked = revoked;
     }
 
     public Usuario getUsuario() {
         return usuario;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public Instant getExpiracao() {
+        return expiracao;
+    }
+
+    public boolean isRevogado() {
+        return revogado;
+    }
+
+    public Instant getDataCriacao() {
+        return dataCriacao;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        RefreshToken that = (RefreshToken) o;
+        return Objects.equals(getId(), that.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(getId());
     }
 }
