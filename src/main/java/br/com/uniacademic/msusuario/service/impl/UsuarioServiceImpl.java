@@ -1,5 +1,7 @@
 package br.com.uniacademic.msusuario.service.impl;
 
+import br.com.uniacademic.msusuario.Exception.BadRequestException;
+import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import br.com.uniacademic.msusuario.model.Role;
@@ -28,7 +30,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
         Set<Role> roles =  dto.roles().stream()
                 .map(role -> roleRepository.findByRole(role.nome().toUpperCase())
-                        .orElseThrow(()-> new RuntimeException("role não encontrada: "+ role.nome())))
+                        .orElseThrow(()-> new BadRequestException("role não encontrada: "+ role.nome())))
                 .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(
@@ -41,20 +43,20 @@ public class UsuarioServiceImpl implements UsuarioService {
     public UsuarioResponse buscarPorMatricula(final String matricula) {
         return this.usuarioRepository.findByMatricula(matricula)
                 .map(UsuarioResponse::with)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
     }
 
     public UsuarioResponse buscarPorId(final String id) {
         return this.usuarioRepository.findById(id)
                 .map(UsuarioResponse::with)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
     }
 
     public List<UsuarioResponse> buscarTodos() {
         List<Usuario> usuarios = this.usuarioRepository.findAll();
 
         if (usuarios.isEmpty()){
-            throw  new RuntimeException("Nenhum usuário encontrado");
+            throw  new RecursoNaoEncontradoException("Nenhum usuário encontrado");
         }
         return usuarios.stream()
                 .map(UsuarioResponse::with)

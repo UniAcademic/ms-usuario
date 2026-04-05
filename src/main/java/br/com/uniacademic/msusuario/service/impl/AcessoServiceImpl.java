@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service.impl;
 
+import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
@@ -20,7 +21,7 @@ public class AcessoServiceImpl implements AcessoService {
     public AcessoResponse buscarPorId(final String id) {
         return this.acessoRepository.findById(id)
                 .map(AcessoResponse::with)
-                .orElseThrow(() -> new RuntimeException("Acesso não encontrado")
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Acesso não encontrado")
         );
     }
 
@@ -28,7 +29,7 @@ public class AcessoServiceImpl implements AcessoService {
     public AcessoResponse buscarPorAcesso(final String acesso) {
         return this.acessoRepository.findByAcesso(acesso.toUpperCase())
                 .map(AcessoResponse::with)
-                .orElseThrow(() -> new RuntimeException("Acesso não encontrado")
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Acesso não encontrado")
         );
     }
 

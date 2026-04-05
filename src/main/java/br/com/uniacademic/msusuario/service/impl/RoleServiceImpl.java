@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service.impl;
 
+import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
@@ -25,7 +26,7 @@ public class RoleServiceImpl implements RoleService {
     public RoleResponse buscarPorId(final String id) {
         return this.roleRepository.findById(id)
                 .map(RoleResponse::with)
-                .orElseThrow(() -> new RuntimeException("Role não encontrada")
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada")
         );
     }
 
@@ -33,7 +34,7 @@ public class RoleServiceImpl implements RoleService {
     public RoleResponse buscarPorRole(final String role) {
         return this.roleRepository.findByRole(role.toUpperCase())
                 .map(RoleResponse::with)
-                .orElseThrow(() -> new RuntimeException("Role não encontrada")
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada")
         );
     }
 
@@ -54,10 +55,10 @@ public class RoleServiceImpl implements RoleService {
     @Override
     public void vincularAcessos(final String roleInput, VincularAcessosRequest dto) {
         Role role = this.roleRepository.findByRole(roleInput.toUpperCase())
-                .orElseThrow(() -> new RuntimeException("Role não encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada"));
         List<Acesso> acessos = dto.acessos().stream()
                 .map(acesso -> this.acessoRepository.findByAcesso(acesso.toUpperCase())
-                        .orElseThrow(() -> new RuntimeException("Acesso não encontrado")))
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Acesso não encontrado")))
                 .toList();
 
         role.adicionarAcessos(acessos);

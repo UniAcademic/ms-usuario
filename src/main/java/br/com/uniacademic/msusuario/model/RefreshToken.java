@@ -14,7 +14,7 @@ public class RefreshToken {
     @Column(name = "UCRT_ID", nullable = false, length = 32)
     private String id;
 
-    @Column(name = "UCRT_TOKEN", nullable = false, unique = true, length = 64)
+    @Column(name = "UCRT_TOKEN", nullable = false, unique = true)
     private String token;
 
     @ManyToOne(fetch = FetchType.LAZY)

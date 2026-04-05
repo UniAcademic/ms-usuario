@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service.impl;
 
+import br.com.uniacademic.msusuario.Exception.TokenInvalidoException;
 import br.com.uniacademic.msusuario.model.RefreshToken;
 import br.com.uniacademic.msusuario.model.Usuario;
 import br.com.uniacademic.msusuario.repository.RefreshTokenRepository;
@@ -42,7 +43,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         if (refreshToken.isExpirado()) {
             refreshToken.revogar();
             this.refreshTokenRepository.save(refreshToken);
-            throw new RuntimeException("Refresh token expirado. Faça login novamente.");
+            throw new TokenInvalidoException("Refresh token expirado. Faça login novamente.");
         }
         refreshToken.revogar();
         this.refreshTokenRepository.save(refreshToken);
@@ -57,7 +58,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         if (refreshToken.isExpirado()) {
             refreshToken.revogar();
             this.refreshTokenRepository.save(refreshToken);
-            throw new RuntimeException("Refresh token expirado. Faça login novamente.");
+            throw new TokenInvalidoException("Refresh token expirado. Faça login novamente.");
         }
         refreshToken.revogar();
         this.refreshTokenRepository.save(refreshToken);
@@ -66,7 +67,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
     private RefreshToken getTokenComUsuario(final String tokenValue) {
         return this.refreshTokenRepository
                 .findValidTokenComUsuario(tokenValue)
-                .orElseThrow(() -> new RuntimeException("Refresh token inválido ou revogado."));
+                .orElseThrow(() -> new TokenInvalidoException("Refresh token inválido ou revogado."));
     }
 
     private String gerarTokenOpaco() {
