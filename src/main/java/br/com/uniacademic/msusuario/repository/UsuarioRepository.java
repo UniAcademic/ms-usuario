@@ -19,4 +19,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, String> {
         WHERE u.matricula = :matricula
     """)
     Optional<Usuario> findByMatriculaComAcessos(String matricula);
+
+
+    @Query(value = "SELECT nextval('seq_matricula')", nativeQuery = true)
+    Long gerarProximaMatricula();
 }

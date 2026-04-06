@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Set;
 
 public record CreateUsuarioRequest(
-        String matricula,
         String senha,
         String email,
         String celular,
