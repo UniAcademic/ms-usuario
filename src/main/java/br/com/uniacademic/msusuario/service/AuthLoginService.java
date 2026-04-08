@@ -1,7 +1,7 @@
 package br.com.uniacademic.msusuario.service;
 
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginRequest;
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginResponse;
 import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
 
 public interface AuthLoginService {

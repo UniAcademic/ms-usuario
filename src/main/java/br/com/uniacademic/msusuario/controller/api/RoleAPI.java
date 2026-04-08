@@ -62,5 +62,5 @@ public interface RoleAPI {
             }
     )
     @PatchMapping("/{role}/acessos")
-    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody VincularAcessosRequest acessos);
+    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody @Valid VincularAcessosRequest acessos);
 }
