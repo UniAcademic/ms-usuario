@@ -1,7 +1,7 @@
 package br.com.uniacademic.msusuario.service.impl;
 
-import br.com.uniacademic.msusuario.Exception.BadRequestException;
-import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.exception.BadRequestException;
+import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import br.com.uniacademic.msusuario.model.Role;
@@ -33,8 +33,8 @@ public class UsuarioServiceImpl implements UsuarioService {
         String matricula = String.format("%08d", numero);
 
         Set<Role> roles =  dto.roles().stream()
-                .map(role -> roleRepository.findByRole(role.nome().toUpperCase())
-                        .orElseThrow(()-> new BadRequestException("role não encontrada: "+ role.nome())))
+                .map(role -> roleRepository.findByRole(role.role().toUpperCase())
+                        .orElseThrow(()-> new BadRequestException("role não encontrada: "+ role.role())))
                 .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(

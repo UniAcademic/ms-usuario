@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.service.impl;
 
-import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
