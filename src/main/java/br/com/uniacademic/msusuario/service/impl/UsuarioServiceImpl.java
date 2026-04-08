@@ -28,13 +28,17 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public UsuarioResponse criar(final CreateUsuarioRequest dto) {
 
+        Long numero = usuarioRepository.gerarProximaMatricula();
+
+        String matricula = String.format("%08d", numero);
+
         Set<Role> roles =  dto.roles().stream()
                 .map(role -> roleRepository.findByRole(role.nome().toUpperCase())
                         .orElseThrow(()-> new BadRequestException("role não encontrada: "+ role.nome())))
                 .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(
-                dto.matricula(), passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
+                matricula, passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
 
         this.usuarioRepository.save(usuario);
         return UsuarioResponse.with(usuario);
