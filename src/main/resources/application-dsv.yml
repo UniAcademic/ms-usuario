@@ -18,6 +18,12 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: 5672
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: ${RABBITMQ_VHOST}
 
 uc:
   auth:
@@ -27,3 +33,6 @@ uc:
     refresh-token:
       expiration-time: 604800000
       cleanup-cron: "0 0 0 * * *"
+  rabbitmq:
+    exchange:  ms-usuario-exchange
+    routing-key: ms-usuario-routingkey

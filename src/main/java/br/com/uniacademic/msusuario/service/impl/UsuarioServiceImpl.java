@@ -6,6 +6,9 @@ import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import br.com.uniacademic.msusuario.model.Role;
 import br.com.uniacademic.msusuario.model.Usuario;
+import br.com.uniacademic.msusuario.queue.events.Eventos;
+import br.com.uniacademic.msusuario.queue.events.UsuarioCriadoEvento;
+import br.com.uniacademic.msusuario.queue.publisher.EventPublisher;
 import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.repository.UsuarioRepository;
 import br.com.uniacademic.msusuario.service.UsuarioService;
@@ -23,6 +26,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final RoleRepository roleRepository;
+    private final EventPublisher eventPublisher;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -33,14 +37,15 @@ public class UsuarioServiceImpl implements UsuarioService {
         String matricula = String.format("%08d", numero);
 
         Set<Role> roles =  dto.roles().stream()
-                .map(role -> roleRepository.findByRole(role.role().toUpperCase())
+                .map(role -> this.roleRepository.findByRole(role.role().toUpperCase())
                         .orElseThrow(()-> new BadRequestException("role não encontrada: "+ role.role())))
                 .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(
-                matricula, passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
+                matricula, this.passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
 
         this.usuarioRepository.save(usuario);
+        this.eventPublisher.publish(new UsuarioCriadoEvento(Eventos.USUARIO_CRIADO, usuario));
         return UsuarioResponse.with(usuario);
     }
 
@@ -66,5 +71,4 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .map(UsuarioResponse::with)
                 .toList();
     }
-
 }
