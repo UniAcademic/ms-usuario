@@ -1,0 +1,147 @@
+package br.com.uniacademic.msusuario.controller;
+
+import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
+import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
+import br.com.uniacademic.msusuario.service.impl.UsuarioServiceImpl;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static br.com.uniacademic.msusuario.mock.Mock.*;
+import static org.hamcrest.Matchers.hasSize;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+
+@WebMvcTest(
+        controllers = UsuarioController.class
+        //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
+)
+@Import(TestsConfiguration.class)
+public class UsuarioControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @MockitoBean
+    private UsuarioServiceImpl usuarioService;
+
+    @Test
+    void deveCriarUsuarioComSucesso() throws Exception {
+        String id = USUARIO_RESPONSE_MOCK.id();
+        when(this.usuarioService.criar(any(CreateUsuarioRequest.class))).thenReturn(USUARIO_RESPONSE_MOCK);
+
+        this.mockMvc.perform(post("/api/v1/usuarios")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(CREATE_USUARIO_REQUEST_MOCK)))
+                .andDo(print())
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", "/api/v1/usuarios/" + id))
+                .andExpect(jsonPath("$.id").value(USUARIO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.matricula").value(USUARIO_RESPONSE_MOCK.matricula()))
+                .andExpect(jsonPath("$.email").value(USUARIO_RESPONSE_MOCK.email()))
+                .andExpect(jsonPath("$.celular").value(USUARIO_RESPONSE_MOCK.celular()))
+                .andExpect(jsonPath("$.nome").value(USUARIO_RESPONSE_MOCK.nome()));
+
+        verify(this.usuarioService, times(1)).criar(any(CreateUsuarioRequest.class));
+    }
+
+    @Test
+    void deveBuscarUsuarioPorIdComSucesso() throws Exception{
+        when(this.usuarioService.buscarPorId(anyString()))
+                .thenReturn(USUARIO_RESPONSE_MOCK);
+
+        this.mockMvc.perform(get("/api/v1/usuarios/8604c7ca8e424d3490bde52245e6f20b")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(USUARIO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.matricula").value(USUARIO_RESPONSE_MOCK.matricula()))
+                .andExpect(jsonPath("$.email").value(USUARIO_RESPONSE_MOCK.email()))
+                .andExpect(jsonPath("$.celular").value(USUARIO_RESPONSE_MOCK.celular()))
+                .andExpect(jsonPath("$.nome").value(USUARIO_RESPONSE_MOCK.nome()));
+
+        verify(this.usuarioService, times(1)).buscarPorId(anyString());
+    }
+
+    @Test
+    void buscarUsuarioPorIdRecursoNaoEncontradoException() throws Exception{
+        when(this.usuarioService.buscarPorId(anyString()))
+                .thenThrow(new RecursoNaoEncontradoException("Usuário não encontrada"));
+
+        this.mockMvc.perform(get("/api/v1/usuarios/8604c7ca8e424d3490bde52245e6f20b")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.mensagem").value("Usuário não encontrada"));
+
+        verify(this.usuarioService, times(1)).buscarPorId(anyString());
+    }
+
+    @Test
+    void deveBuscarUsuarioPorMatriculaComSucesso() throws Exception{
+        when(this.usuarioService.buscarPorMatricula(anyString()))
+                .thenReturn(USUARIO_RESPONSE_MOCK);
+
+        this.mockMvc.perform(get("/api/v1/usuarios/matricula/00000000")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(USUARIO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.matricula").value(USUARIO_RESPONSE_MOCK.matricula()))
+                .andExpect(jsonPath("$.email").value(USUARIO_RESPONSE_MOCK.email()))
+                .andExpect(jsonPath("$.celular").value(USUARIO_RESPONSE_MOCK.celular()))
+                .andExpect(jsonPath("$.nome").value(USUARIO_RESPONSE_MOCK.nome()));
+
+        verify(this.usuarioService, times(1)).buscarPorMatricula(anyString());
+    }
+
+    @Test
+    void buscarUsuarioPorMatriculaRecursoNaoEncontradoException() throws Exception{
+        when(this.usuarioService.buscarPorMatricula(anyString()))
+                .thenThrow(new RecursoNaoEncontradoException("Usuário não encontrada"));
+
+        this.mockMvc.perform(get("/api/v1/usuarios/matricula/00000000")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.mensagem").value("Usuário não encontrada"));
+
+        verify(this.usuarioService, times(1)).buscarPorMatricula(anyString());
+    }
+
+    @Test
+    void deveBuscarTodosUsuariosComSucesso() throws Exception{
+        when(this.usuarioService.buscarTodos())
+                .thenReturn(USUARIO_RESPONSE_LIST_MOCK);
+
+        this.mockMvc.perform(get("/api/v1/usuarios")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(3)))
+                .andExpect(jsonPath("$.[0].id").value(USUARIO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.[0].matricula").value(USUARIO_RESPONSE_MOCK.matricula()))
+                .andExpect(jsonPath("$.[0].email").value(USUARIO_RESPONSE_MOCK.email()))
+                .andExpect(jsonPath("$.[0].celular").value(USUARIO_RESPONSE_MOCK.celular()))
+                .andExpect(jsonPath("$.[0].nome").value(USUARIO_RESPONSE_MOCK.nome()));
+
+        verify(this.usuarioService, times(1)).buscarTodos();
+    }
+}
