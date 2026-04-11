@@ -44,6 +44,14 @@ public class Role {
         return new Role(id, role, desricao);
     }
 
+    public static Role with(
+            final String id,
+            final String role,
+            final String descricao
+    ){
+        return new Role(id, role, descricao);
+    }
+
     public String getId() {
         return id;
     }

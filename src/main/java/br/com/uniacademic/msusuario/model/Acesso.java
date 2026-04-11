@@ -38,6 +38,14 @@ public class Acesso {
         return new Acesso(id, acesso, desricao);
     }
 
+    public static Acesso with(
+            final String id,
+            final String acesso,
+            final String descricao
+    ){
+        return new Acesso(id, acesso, descricao);
+    }
+
     public String getId() {
         return id;
     }
