@@ -30,7 +30,7 @@ public class RefreshToken {
     @Column(name = "UCRT_DATA_CRIACAO", nullable = false)
     private Instant dataCriacao;
 
-    protected RefreshToken() {}
+    public RefreshToken() {}
 
     protected RefreshToken(final String id, final String token, final Usuario usuario, final Instant expiracao) {
         this.id = id;
@@ -75,6 +75,14 @@ public class RefreshToken {
 
     public Instant getDataCriacao() {
         return dataCriacao;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     @Override
