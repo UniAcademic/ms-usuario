@@ -1,0 +1,123 @@
+package br.com.uniacademic.msusuario.service;
+
+import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
+import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
+import br.com.uniacademic.msusuario.model.Acesso;
+import br.com.uniacademic.msusuario.repository.AcessoRepository;
+import br.com.uniacademic.msusuario.service.impl.AcessoServiceImpl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class AcessoServiceImplTest {
+
+
+    @Mock
+    private AcessoRepository acessoRepository;
+
+    @InjectMocks
+    private AcessoServiceImpl acessoService;
+
+
+    @Test
+    void deveBuscarAcessoPorId() {
+
+        String id = "1";
+
+        Acesso acesso = Acesso.novo("ADMIN", "descricao");
+
+        when(acessoRepository.findById(id))
+                .thenReturn(Optional.of(acesso));
+
+        AcessoResponse response =
+                acessoService.buscarPorId(id);
+
+        assertNotNull(response);
+        assertEquals("ADMIN", response.acesso());
+
+        verify(acessoRepository).findById(id);
+    }
+    @Test
+    void deveLancarExcecaoQuandoNaoEncontrarAcessoPorId() {
+
+        String id = "1";
+
+        when(acessoRepository.findById(id))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                RecursoNaoEncontradoException.class,
+                () -> acessoService.buscarPorId(id)
+        );
+
+        verify(acessoRepository).findById(id);
+    }
+
+
+    @Test
+    void deveBuscarAcessoPorNome() {
+
+        String acessoNome = "admin";
+
+        Acesso acesso = Acesso.novo("ADMIN", "descricao");
+
+        when(acessoRepository.findByAcesso("ADMIN"))
+                .thenReturn(Optional.of(acesso));
+
+        AcessoResponse response =
+                acessoService.buscarPorAcesso(acessoNome);
+
+        assertNotNull(response);
+        assertEquals("ADMIN", response.acesso());
+
+        verify(acessoRepository).findByAcesso("ADMIN");
+    }
+    @Test
+    void deveBuscarTodosAcessos() {
+
+        Acesso acesso = Acesso.novo("ADMIN", "descricao aqui");
+
+        when(acessoRepository.findAll())
+                .thenReturn(List.of(acesso));
+
+        List<AcessoResponse> response =
+                acessoService.buscarTodos();
+
+        assertNotNull(response);
+        assertEquals(1, response.size());
+        assertEquals("ADMIN", response.get(0).acesso());
+
+        verify(acessoRepository).findAll();
+    }
+
+    @Test
+    void deveCriarAcesso() {
+
+        CreateAcessoRequest dto =
+                new CreateAcessoRequest("ADMIN", "descricao aqui");
+
+        Acesso acessoSalvo =
+                Acesso.novo(dto.acesso(), dto.descricao());
+
+        when(acessoRepository.save(any(Acesso.class)))
+                .thenReturn(acessoSalvo);
+
+        AcessoResponse response = acessoService.criar(dto);
+
+        assertNotNull(response);
+        assertEquals("ADMIN", response.acesso());
+        assertEquals("descricao aqui", response.descricao());
+
+        verify(acessoRepository).save(any(Acesso.class));
+    }
+}

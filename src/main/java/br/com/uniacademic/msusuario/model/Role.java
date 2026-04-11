@@ -29,7 +29,7 @@ public class Role {
 
     protected Role(){}
 
-    protected Role(final String id, final String role, final String descricao){
+    public Role(final String id, final String role, final String descricao){
         this.id = id;
         this.role = role;
         this.descricao = descricao;
