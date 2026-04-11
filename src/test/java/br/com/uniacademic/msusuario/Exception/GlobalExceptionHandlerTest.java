@@ -1,0 +1,74 @@
+package br.com.uniacademic.msusuario.Exception;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class GlobalExceptionHandlerTest {
+
+    private GlobalExceptionHandler handler;
+
+    @BeforeEach
+    void setup() {
+        handler = new GlobalExceptionHandler();
+    }
+    @Test
+    void deveRetornar404QuandoRecursoNaoEncontrado() {
+
+        RecursoNaoEncontradoException ex =
+                new RecursoNaoEncontradoException("Não encontrado");
+
+        ResponseEntity<ErroResponse> response =
+                handler.handleNotFound(ex);
+
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        assertEquals(404, response.getBody().status());
+        assertEquals("Não encontrado", response.getBody().mensagem());
+    }
+
+    @Test
+    void deveRetornar500ParaErroGenerico() {
+
+        Exception ex = new Exception("erro");
+
+        ResponseEntity<ErroResponse> response =
+                handler.handleGeral(ex);
+
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+        assertEquals(500, response.getBody().status());
+        assertEquals("Erro Interno do servidor", response.getBody().mensagem());
+    }
+
+
+    @Test
+    void deveRetornar401QuandoTokenInvalido() {
+
+        TokenInvalidoException ex =
+                new TokenInvalidoException("Token inválido");
+
+        ResponseEntity<ErroResponse> response =
+                handler.handleRefreshToken(ex);
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(401, response.getBody().status());
+        assertEquals("Token inválido", response.getBody().mensagem());
+    }
+
+
+    @Test
+    void deveRetornar400QuandoBadRequest() {
+
+        BadRequestException ex =
+                new BadRequestException("Dados inválidos");
+
+        ResponseEntity<ErroResponse> response =
+                handler.DandoInvalidoException(ex);
+
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(400, response.getBody().status());
+        assertEquals("Dados inválidos", response.getBody().mensagem());
+    }
+}
