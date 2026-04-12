@@ -19,7 +19,7 @@ public class RefreshTokenCleanupJob {
     //TODO: TESTAR JOB DE EXCLUSÃO
     @Transactional
     @Scheduled(cron = "${uc.auth.refresh-token.cleanup-cron}")
-    public void limparTokensObsoletos() {
+    public void execute() {
         log.info("Iniciando limpeza de refresh tokens obsoletos...");
 
         int deletados = refreshTokenRepository.deletarRevogadosEExpirados(Instant.now());

@@ -46,7 +46,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
         }catch (JwtException e){
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.getWriter().write(e.getMessage() +" : Invalid or expired token, you may login and try again!");
+            response.getWriter().write(e.getMessage() +" : Token inválido ou expirado, faça login e tente novamente!");
         }catch (Exception e){
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             response.getWriter().write("Internal server error");

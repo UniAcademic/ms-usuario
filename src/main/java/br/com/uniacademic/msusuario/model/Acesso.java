@@ -22,7 +22,7 @@ public class Acesso {
     @Column(name = "UCA_DESCRICAO", nullable = false, length = 500)
     private String descricao;
 
-    protected Acesso(){}
+    public Acesso(){}
 
     protected Acesso(String id, String acesso, String descricao) {
         this.id = id;
@@ -38,6 +38,14 @@ public class Acesso {
         return new Acesso(id, acesso, desricao);
     }
 
+    public static Acesso with(
+            final String id,
+            final String acesso,
+            final String descricao
+    ){
+        return new Acesso(id, acesso, descricao);
+    }
+
     public String getId() {
         return id;
     }
@@ -48,6 +56,18 @@ public class Acesso {
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public void setAcesso(String acesso) {
+        this.acesso = acesso;
     }
 
     @Override

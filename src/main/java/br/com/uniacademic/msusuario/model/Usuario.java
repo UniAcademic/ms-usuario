@@ -46,9 +46,9 @@ public class Usuario {
     @Column(name = "UCU_DATA_CRIACAO", nullable = false)
     private Instant dataCriacao;
 
-    protected Usuario(){}
+    public Usuario(String number, String id, String senha, String mail, String celular, String nome){}
 
-    protected Usuario(String id, String matricula, String senha, String email, String celular, String nome, Instant dataCriacao, TipoUsuario tipoUsuario, Set<Role> roles) {
+    public Usuario(String id, String matricula, String senha, String email, String celular, String nome, Instant dataCriacao, TipoUsuario tipoUsuario, Set<Role> roles) {
         this.id = id;
         this.matricula = matricula;
         this.senha = senha;
@@ -58,6 +58,10 @@ public class Usuario {
         this.tipoUsuario = tipoUsuario;
         this.dataCriacao = dataCriacao;
         this.roles = roles;
+    }
+
+    public Usuario() {
+
     }
 
     public static Usuario novo(
@@ -107,6 +111,14 @@ public class Usuario {
 
     public Set<Role> getRoles() {
         return roles;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setMatricula(String matricula) {
+        this.matricula = matricula;
     }
 
     @Override

@@ -29,7 +29,7 @@ public class Role {
 
     protected Role(){}
 
-    protected Role(final String id, final String role, final String descricao){
+    public Role(final String id, final String role, final String descricao){
         this.id = id;
         this.role = role;
         this.descricao = descricao;
@@ -42,6 +42,14 @@ public class Role {
     ){
         String id = IdUtils.gerarUUID();
         return new Role(id, role, desricao);
+    }
+
+    public static Role with(
+            final String id,
+            final String role,
+            final String descricao
+    ){
+        return new Role(id, role, descricao);
     }
 
     public String getId() {
