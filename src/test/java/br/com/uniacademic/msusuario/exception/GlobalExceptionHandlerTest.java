@@ -1,4 +1,4 @@
-package br.com.uniacademic.msusuario.Exception;
+package br.com.uniacademic.msusuario.exception;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +17,6 @@ class GlobalExceptionHandlerTest {
     }
     @Test
     void deveRetornar404QuandoRecursoNaoEncontrado() {
-
         RecursoNaoEncontradoException ex =
                 new RecursoNaoEncontradoException("Não encontrado");
 
@@ -31,7 +30,6 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void deveRetornar500ParaErroGenerico() {
-
         Exception ex = new Exception("erro");
 
         ResponseEntity<ErroResponse> response =
@@ -45,7 +43,6 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void deveRetornar401QuandoTokenInvalido() {
-
         TokenInvalidoException ex =
                 new TokenInvalidoException("Token inválido");
 
@@ -60,7 +57,6 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void deveRetornar400QuandoBadRequest() {
-
         BadRequestException ex =
                 new BadRequestException("Dados inválidos");
 

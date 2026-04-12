@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.service;
 
-import br.com.uniacademic.msusuario.Exception.TokenInvalidoException;
+import br.com.uniacademic.msusuario.exception.TokenInvalidoException;
 import br.com.uniacademic.msusuario.model.RefreshToken;
 import br.com.uniacademic.msusuario.model.Usuario;
 import br.com.uniacademic.msusuario.repository.RefreshTokenRepository;
@@ -130,6 +130,21 @@ class RefreshTokenServiceImplTest {
                 .save(token);
     }
 
+    @Test
+    void revogarTokenIsExpiredTokenInvalidoException() {
+        RefreshToken token = mock(RefreshToken.class);
+
+        when(refreshTokenRepository.findValidTokenComUsuario("token"))
+                .thenReturn(Optional.of(token));
+        when(token.isExpirado()).thenReturn(true);
+
+        assertThrows(
+                TokenInvalidoException.class,
+                () -> refreshTokenService.revogar("token")
+        );
+
+        verify(refreshTokenRepository).save(token);
+    }
 
     @Test
     void deveLancarExcecaoQuandoTokenNaoExiste() {

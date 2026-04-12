@@ -1,4 +1,4 @@
-package br.com.uniacademic.msusuario.Exception;
+package br.com.uniacademic.msusuario.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

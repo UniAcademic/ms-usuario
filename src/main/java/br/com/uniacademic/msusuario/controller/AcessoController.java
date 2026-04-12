@@ -20,7 +20,7 @@ public class AcessoController implements AcessoAPI {
     @Override
     public ResponseEntity<AcessoResponse> criar(final CreateAcessoRequest request) {
         AcessoResponse response = this.acessoService.criar(request);
-        return ResponseEntity.created(URI.create("/api/v1/roles/" + response.id()))
+        return ResponseEntity.created(URI.create("/api/v1/acessos/" + response.id()))
                 .body(response);
     }
 

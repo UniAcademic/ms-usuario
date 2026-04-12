@@ -1,104 +1,140 @@
 package br.com.uniacademic.msusuario.controller;
 
-import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
+import br.com.uniacademic.msusuario.config.TestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
-import br.com.uniacademic.msusuario.service.AcessoService;
+import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.service.impl.AcessoServiceImpl;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
 
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
-import org.springframework.http.ResponseEntity;
-
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static br.com.uniacademic.msusuario.mock.Mock.*;
+import static org.hamcrest.Matchers.hasSize;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@ExtendWith(MockitoExtension.class)
+@WebMvcTest(
+        controllers = AcessoController.class
+        //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
+)
+@Import(TestsConfiguration.class)
 class AcessoControllerTest {
 
-    @Mock
-    private AcessoService acessoService;
+    @Autowired
+    private MockMvc mockMvc;
 
-    @InjectMocks
-    private AcessoController acessoController;
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @MockitoBean
+    private AcessoServiceImpl acessoService;
 
     @Test
-    void deveCriarAcesso() {
+    void deveCriarAcesso() throws Exception{
+        String id = ACESSO_RESPONSE_MOCK.id();
+        when(this.acessoService.criar(CREATE_ACESSO_REQUEST_MOCK))
+                .thenReturn(ACESSO_RESPONSE_MOCK);
 
-        CreateAcessoRequest request =
-                new CreateAcessoRequest("ADMIN","descricao aqui");
+        this.mockMvc.perform(post("/api/v1/acessos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(CREATE_ACESSO_REQUEST_MOCK)))
+                .andDo(print())
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", "/api/v1/acessos/" + id))
+                .andExpect(jsonPath("$.id").value(ACESSO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
+                .andExpect(jsonPath("$.descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
 
-        AcessoResponse responseMock =
-                new AcessoResponse("1", "ADMIN","descricao aqui");
-
-        when(acessoService.criar(request))
-                .thenReturn(responseMock);
-
-        ResponseEntity<AcessoResponse> response =
-                acessoController.criar(request);
-
-        assertEquals(201, response.getStatusCode().value());
-        assertEquals("ADMIN", response.getBody().acesso());
-
-        verify(acessoService).criar(request);
+        verify(this.acessoService).criar(any(CreateAcessoRequest.class));
     }
 
     @Test
-    void deveBuscarTodos() {
+    void deveBuscarTodos() throws Exception{
+        when(this.acessoService.buscarTodos())
+                .thenReturn(ACESSO_RESPONSE_LIST_MOCK);
 
-        List<AcessoResponse> listaMock =
-                List.of(new AcessoResponse("1", "ADMIN","descricao aqui"));
+        this.mockMvc.perform(get("/api/v1/acessos")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$.[0].id").value(ACESSO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.[0].acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
+                .andExpect(jsonPath("$.[0].descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
 
-        when(acessoService.buscarTodos())
-                .thenReturn(listaMock);
-
-        ResponseEntity<List<AcessoResponse>> response =
-                acessoController.buscarTodos();
-
-        assertEquals(200, response.getStatusCode().value());
-        assertEquals(1, response.getBody().size());
-
-        verify(acessoService).buscarTodos();
+        verify(this.acessoService).buscarTodos();
     }
 
     @Test
-    void deveBuscarPorId() {
+    void deveBuscarPorId() throws Exception{
+        when(this.acessoService.buscarPorId(anyString()))
+                .thenReturn(ACESSO_RESPONSE_MOCK);
 
-        AcessoResponse acessoMock =
-                new AcessoResponse("1", "ADMIN","descricao aqui");
+        this.mockMvc.perform(get("/api/v1/acessos/542b35e4d62c405783e8330a76c838e9")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(ACESSO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
+                .andExpect(jsonPath("$.descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
 
-        when(acessoService.buscarPorId("1"))
-                .thenReturn(acessoMock);
-
-        ResponseEntity<AcessoResponse> response =
-                acessoController.buscarPorId("1");
-
-        assertEquals(200, response.getStatusCode().value());
-        assertEquals("ADMIN", response.getBody().acesso());
-
-        verify(acessoService).buscarPorId("1");
+        verify(this.acessoService).buscarPorId(anyString());
     }
 
     @Test
-    void deveBuscarPorAcesso() {
+    void buscarPorIdRecursoNaoEncontradoException() throws Exception{
+        when(this.acessoService.buscarPorId(anyString()))
+                .thenThrow(new RecursoNaoEncontradoException("Acesso não encontrado"));
 
-        AcessoResponse acessoMock =
-                new AcessoResponse("1", "ADMIN","descricao aqui");
+        this.mockMvc.perform(get("/api/v1/acessos/542b35e4d62c405783e8330a76c8")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.mensagem").value("Acesso não encontrado"));
 
-        when(acessoService.buscarPorAcesso("ADMIN"))
-                .thenReturn(acessoMock);
+        verify(this.acessoService).buscarPorId(anyString());
+    }
 
-        ResponseEntity<AcessoResponse> response =
-                acessoController.buscarPorAcesso("ADMIN");
+    @Test
+    void deveBuscarPorAcesso() throws Exception{
+        when(this.acessoService.buscarPorAcesso(anyString()))
+                .thenReturn(ACESSO_RESPONSE_MOCK);
 
-        assertEquals(200, response.getStatusCode().value());
-        assertEquals("ADMIN", response.getBody().acesso());
+        this.mockMvc.perform(get("/api/v1/acessos/acesso/READ")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(ACESSO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
+                .andExpect(jsonPath("$.descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
 
-        verify(acessoService).buscarPorAcesso("ADMIN");
+        verify(this.acessoService).buscarPorAcesso(anyString());
+    }
+
+    @Test
+    void buscarPorAcessoRecursoNaoEncontradoException() throws Exception{
+        when(this.acessoService.buscarPorAcesso(anyString()))
+                .thenThrow(new RecursoNaoEncontradoException("Acesso não encontrado"));
+
+        this.mockMvc.perform(get("/api/v1/acessos/acesso/RE")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.mensagem").value("Acesso não encontrado"));
+
+        verify(this.acessoService).buscarPorAcesso(anyString());
     }
 }

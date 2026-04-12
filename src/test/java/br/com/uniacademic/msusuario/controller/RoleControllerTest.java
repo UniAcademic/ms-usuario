@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.controller;
 
-import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.config.TestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;

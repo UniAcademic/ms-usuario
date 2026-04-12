@@ -1,11 +1,17 @@
 package br.com.uniacademic.msusuario.mock;
 
+import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
+import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
+import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
+import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
+import br.com.uniacademic.msusuario.model.Acesso;
 import br.com.uniacademic.msusuario.model.Role;
 import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
 
@@ -25,4 +31,13 @@ public final class Mock {
     public static final UsuarioResponse USUARIO_RESPONSE_MOCK = new UsuarioResponse("8604c7ca8e424d3490bde52245e6f20b", "00000000", "usuario@gmail.com", "81999999999", "Usuario Teste");
     public static final CreateUsuarioRequest CREATE_USUARIO_REQUEST_MOCK = new CreateUsuarioRequest("12345678", "usuario@gmail.com", "usuario@gmail.com", "81999999999", TipoUsuario.ADMINISTRADOR, Set.of(new RoleRequest("ADMIN")));
     public static final List<UsuarioResponse> USUARIO_RESPONSE_LIST_MOCK = List.of(USUARIO_RESPONSE_MOCK, USUARIO_RESPONSE_MOCK, USUARIO_RESPONSE_MOCK);
+
+    public static final CreateAcessoRequest CREATE_ACESSO_REQUEST_MOCK = new CreateAcessoRequest("READ", "Permissão de leitura");
+    public static final Acesso ACESSO_MOCK = Acesso.with("542b35e4d62c405783e8330a76c838e9","READ", "Permissão de leitura");
+    public static final AcessoResponse ACESSO_RESPONSE_MOCK = AcessoResponse.with(ACESSO_MOCK);
+    public static final List<AcessoResponse> ACESSO_RESPONSE_LIST_MOCK = List.of(ACESSO_RESPONSE_MOCK, ACESSO_RESPONSE_MOCK);
+
+    public static final AuthLoginRequest AUTH_LOGIN_REQUEST_MOCK = new AuthLoginRequest("00000000", "12345678");
+    public static final AuthLoginResponse AUTH_LOGIN_RESPONSE_MOCK = new AuthLoginResponse("valid-access-token", "valid-refresh-token");
+    public static final RefreshTokenRequest REFRESH_TOKEN_REQUEST_MOCK = new RefreshTokenRequest("valid-refresh-token");
 }

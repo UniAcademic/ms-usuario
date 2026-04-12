@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.service.impl;
 
-import br.com.uniacademic.msusuario.Exception.TokenInvalidoException;
+import br.com.uniacademic.msusuario.exception.TokenInvalidoException;
 import br.com.uniacademic.msusuario.model.RefreshToken;
 import br.com.uniacademic.msusuario.model.Usuario;
 import br.com.uniacademic.msusuario.repository.RefreshTokenRepository;

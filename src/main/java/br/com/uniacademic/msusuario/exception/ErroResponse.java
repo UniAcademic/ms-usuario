@@ -1,4 +1,4 @@
-package br.com.uniacademic.msusuario.Exception;
+package br.com.uniacademic.msusuario.exception;
 
 import java.time.LocalDateTime;
 

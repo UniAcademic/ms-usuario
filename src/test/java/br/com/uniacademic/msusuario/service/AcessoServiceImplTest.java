@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.service;
 
-import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
@@ -15,6 +15,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 import java.util.Optional;
 
+import static br.com.uniacademic.msusuario.mock.Mock.VINCULAR_ACESSOS_REQUEST_MOCK;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -82,6 +84,19 @@ class AcessoServiceImplTest {
 
         verify(acessoRepository).findByAcesso("ADMIN");
     }
+
+    @Test
+    void deveBuscarAcessoPorNomeRecursoNaoEncontradoException() {
+        when(acessoRepository.findByAcesso("ADMIN"))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> acessoService.buscarPorAcesso("ADMIN"))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("Acesso não encontrado");
+
+        verify(acessoRepository).findByAcesso("ADMIN");
+    }
+
     @Test
     void deveBuscarTodosAcessos() {
 

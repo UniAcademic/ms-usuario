@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.service;
 
-import br.com.uniacademic.msusuario.Exception.RecursoNaoEncontradoException;
+import br.com.uniacademic.msusuario.exception.BadRequestException;
+import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
@@ -15,13 +16,14 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import static br.com.uniacademic.msusuario.mock.Mock.VINCULAR_ACESSOS_REQUEST_MOCK;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -78,6 +80,36 @@ class UsuarioServiceImplTest {
     }
 
     @Test
+    void criarUmUsuarioBadRequestException() {
+        Long numeroMatricula = 1L;
+        when(usuarioRepository.gerarProximaMatricula())
+                .thenReturn(numeroMatricula);
+        when(roleRepository.findByRole("ADMIN"))
+                .thenReturn(Optional.empty());
+
+        RoleRequest roleRequest = new RoleRequest("admin");
+
+        CreateUsuarioRequest dto =
+                new CreateUsuarioRequest(
+                        "123",
+                        "teste@email.com",
+                        "889999999",
+                        "João",
+                        TipoUsuario.ALUNO,
+                        Set.of(roleRequest)
+                );
+
+        assertThatThrownBy(() -> usuarioService.criar(dto))
+                .isInstanceOf(BadRequestException.class)
+                .hasMessage("role não encontrada: admin");
+
+        verify(usuarioRepository).gerarProximaMatricula();
+        verify(roleRepository).findByRole("ADMIN");
+        verify(passwordEncoder, never()).encode(anyString());
+        verify(usuarioRepository, never()).save(any());
+    }
+
+    @Test
     void deveRetornarUmUsuarioPelaMatricular(){
 
         String Matricula = "1123";
@@ -97,6 +129,18 @@ class UsuarioServiceImplTest {
     }
 
     @Test
+    void buscarUmUsuarioPorMatriculaRecursoNaoEncontradoException(){
+        when(usuarioRepository.findByMatricula(anyString()))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> usuarioService.buscarPorMatricula("00000000"))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("Usuário não encontrado");
+
+        verify(usuarioRepository).findByMatricula(anyString());
+    }
+
+    @Test
     void deveRetornarUmUsuario(){
         String id = "1";
 
@@ -113,6 +157,17 @@ class UsuarioServiceImplTest {
         verify(usuarioRepository).findById(id);
     }
 
+    @Test
+    void buscarUmUsuarioPorIdRecursoNaoEncontradoException(){
+        when(usuarioRepository.findById(anyString()))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> usuarioService.buscarPorId("1"))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("Usuário não encontrado");
+
+        verify(usuarioRepository).findById(anyString());
+    }
 
     @Test
     void deveRetornarListaDeUsuarios() {
