@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller.dto;
 
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginRequest;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

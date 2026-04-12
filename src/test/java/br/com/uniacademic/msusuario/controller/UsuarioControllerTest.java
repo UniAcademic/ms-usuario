@@ -42,7 +42,7 @@ public class UsuarioControllerTest {
     @Test
     void deveCriarUsuarioComSucesso() throws Exception {
         String id = USUARIO_RESPONSE_MOCK.id();
-        when(this.usuarioService.criar(any(CreateUsuarioRequest.class))).thenReturn(USUARIO_RESPONSE_MOCK);
+        when(this.usuarioService.criar(CREATE_USUARIO_REQUEST_MOCK)).thenReturn(USUARIO_RESPONSE_MOCK);
 
         this.mockMvc.perform(post("/api/v1/usuarios")
                         .contentType(MediaType.APPLICATION_JSON)

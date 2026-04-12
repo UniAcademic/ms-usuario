@@ -1,9 +1,9 @@
 package br.com.uniacademic.msusuario.mock;
 
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginRequest;
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginResponse;
 import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
@@ -29,7 +29,7 @@ public final class Mock {
     public static VincularAcessosRequest VINCULAR_ACESSOS_REQUEST_MOCK = new VincularAcessosRequest(List.of("READ", "WRITE"));
 
     public static final UsuarioResponse USUARIO_RESPONSE_MOCK = new UsuarioResponse("8604c7ca8e424d3490bde52245e6f20b", "00000000", "usuario@gmail.com", "81999999999", "Usuario Teste");
-    public static final CreateUsuarioRequest CREATE_USUARIO_REQUEST_MOCK = new CreateUsuarioRequest("12345678", "usuario@gmail.com", "usuario@gmail.com", "81999999999", TipoUsuario.ADMINISTRADOR, Set.of(new RoleRequest("ADMIN")));
+    public static final CreateUsuarioRequest CREATE_USUARIO_REQUEST_MOCK = new CreateUsuarioRequest("12345678", "usuario@gmail.com", "81999999999", "USUARIO", TipoUsuario.ADMINISTRADOR, Set.of(new RoleRequest("ADMIN")));
     public static final List<UsuarioResponse> USUARIO_RESPONSE_LIST_MOCK = List.of(USUARIO_RESPONSE_MOCK, USUARIO_RESPONSE_MOCK, USUARIO_RESPONSE_MOCK);
 
     public static final CreateAcessoRequest CREATE_ACESSO_REQUEST_MOCK = new CreateAcessoRequest("READ", "Permissão de leitura");

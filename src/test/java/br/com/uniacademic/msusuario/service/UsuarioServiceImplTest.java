@@ -8,6 +8,7 @@ import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import br.com.uniacademic.msusuario.model.Role;
 import br.com.uniacademic.msusuario.model.Usuario;
 import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
+import br.com.uniacademic.msusuario.queue.publisher.EventPublisher;
 import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.repository.UsuarioRepository;
 import br.com.uniacademic.msusuario.service.impl.UsuarioServiceImpl;
@@ -22,7 +23,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import static br.com.uniacademic.msusuario.mock.Mock.VINCULAR_ACESSOS_REQUEST_MOCK;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -38,6 +38,9 @@ class UsuarioServiceImplTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private EventPublisher eventPublisher;
 
     @InjectMocks
     private UsuarioServiceImpl usuarioService;

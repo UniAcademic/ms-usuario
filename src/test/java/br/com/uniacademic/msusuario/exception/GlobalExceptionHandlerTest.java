@@ -15,6 +15,7 @@ class GlobalExceptionHandlerTest {
     void setup() {
         handler = new GlobalExceptionHandler();
     }
+
     @Test
     void deveRetornar404QuandoRecursoNaoEncontrado() {
         RecursoNaoEncontradoException ex =
@@ -24,8 +25,8 @@ class GlobalExceptionHandlerTest {
                 handler.handleNotFound(ex);
 
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
-        assertEquals(404, response.getBody().status());
-        assertEquals("Não encontrado", response.getBody().mensagem());
+        assertEquals(404, response.getBody().getStatus());
+        assertEquals("Não encontrado", response.getBody().getMensagem());
     }
 
     @Test
@@ -36,10 +37,9 @@ class GlobalExceptionHandlerTest {
                 handler.handleGeral(ex);
 
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
-        assertEquals(500, response.getBody().status());
-        assertEquals("Erro Interno do servidor", response.getBody().mensagem());
+        assertEquals(500, response.getBody().getStatus());
+        assertEquals("Erro Interno do servidor.", response.getBody().getMensagem());
     }
-
 
     @Test
     void deveRetornar401QuandoTokenInvalido() {
@@ -50,10 +50,9 @@ class GlobalExceptionHandlerTest {
                 handler.handleRefreshToken(ex);
 
         assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
-        assertEquals(401, response.getBody().status());
-        assertEquals("Token inválido", response.getBody().mensagem());
+        assertEquals(401, response.getBody().getStatus());
+        assertEquals("Token inválido", response.getBody().getMensagem());
     }
-
 
     @Test
     void deveRetornar400QuandoBadRequest() {
@@ -64,7 +63,7 @@ class GlobalExceptionHandlerTest {
                 handler.DandoInvalidoException(ex);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals(400, response.getBody().status());
-        assertEquals("Dados inválidos", response.getBody().mensagem());
+        assertEquals(400, response.getBody().getStatus());
+        assertEquals("Dados inválidos", response.getBody().getMensagem());
     }
 }
