@@ -1,4 +1,4 @@
-package br.com.uniacademic.msusuario.controller.dto;
+package br.com.uniacademic.msusuario.controller.dto.auth;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

@@ -1,13 +1,14 @@
 package br.com.uniacademic.msusuario.controller.api;
 
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginRequest;
-import br.com.uniacademic.msusuario.controller.dto.AuthLoginResponse;
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginRequest;
+import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginResponse;
 import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,7 +30,7 @@ public interface AuthAPI {
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<AuthLoginResponse> login(@RequestBody AuthLoginRequest request);
+    ResponseEntity<AuthLoginResponse> login(@RequestBody @Valid AuthLoginRequest request);
 
     @Operation(summary = "Realizar refresh login na aplicação.", description = "Realiza refresh login na aplicação.",
             responses = {
@@ -42,7 +43,7 @@ public interface AuthAPI {
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<AuthLoginResponse> refresh(@RequestBody RefreshTokenRequest request);
+    ResponseEntity<AuthLoginResponse> refresh(@RequestBody @Valid RefreshTokenRequest request);
 
     //TODO: TESTAR ESSE ENDPOINT
     @Operation(summary = "Realizar logout na aplicação.", description = "Realiza logout aplicação.",
@@ -54,5 +55,5 @@ public interface AuthAPI {
             value = "/logout",
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    ResponseEntity<Void> logout(@RequestBody RefreshTokenRequest request);
+    ResponseEntity<Void> logout(@RequestBody @Valid RefreshTokenRequest request);
 }
