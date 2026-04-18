@@ -65,8 +65,8 @@ class AcessoControllerTest {
 
     @Test
     void deveBuscarTodos() throws Exception{
-        when(this.acessoService.buscarTodos())
-                .thenReturn(ACESSO_RESPONSE_LIST_MOCK);
+        when(this.acessoService.buscarTodos(PAGEABLE_MOCK2))
+                .thenReturn(PAGE_ACESSO_MOCK);
 
         this.mockMvc.perform(get("/api/v1/acessos")
                         .contentType(MediaType.APPLICATION_JSON))
