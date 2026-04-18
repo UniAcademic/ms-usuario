@@ -81,4 +81,14 @@ public class Acesso {
     public int hashCode() {
         return Objects.hashCode(getId());
     }
+
+    public void atualizarAcessso(String  descricao,String acesso) {
+        if (descricao != null && !descricao.isBlank()) {
+            this.descricao = descricao;
+        }
+        if (acesso != null && !acesso.isBlank()) {
+            this.acesso = acesso;
+        }
+
+    }
 }

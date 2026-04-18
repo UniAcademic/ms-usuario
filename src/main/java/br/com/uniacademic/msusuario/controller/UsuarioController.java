@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.api.UsuarioAPI;
+import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import br.com.uniacademic.msusuario.service.UsuarioService;
@@ -38,6 +39,12 @@ public class UsuarioController implements UsuarioAPI {
     @Override
     public ResponseEntity<UsuarioResponse> buscarPorId(final String id){
         UsuarioResponse response = this.usuarioService.buscarPorId(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<UsuarioResponse> atualizar(final String id, AtualizarUsuarioRequest dto){
+        UsuarioResponse response = this.usuarioService.atualizarUsuario(id,dto);
         return ResponseEntity.ok(response);
     }
 }

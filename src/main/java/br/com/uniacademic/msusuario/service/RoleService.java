@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service;
 
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
@@ -13,4 +14,6 @@ public interface RoleService {
     List<RoleResponse> buscarTodos();
     RoleResponse criar(CreateRoleRequest dto);
     void vincularAcessos(String role, VincularAcessosRequest dto);
+
+    RoleResponse atualizarRole(String id, AtualizarRoleRequest request);
 }

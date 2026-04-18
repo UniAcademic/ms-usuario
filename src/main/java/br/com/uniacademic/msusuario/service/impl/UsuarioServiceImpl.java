@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service.impl;
 
+import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
@@ -71,4 +72,19 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .map(UsuarioResponse::with)
                 .toList();
     }
+
+    public UsuarioResponse atualizarUsuario(String id, AtualizarUsuarioRequest dto) {
+        Usuario usuario = this.usuarioRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
+
+        usuario.atualizarDados(
+                dto.email(),
+                dto.celular(),
+                dto.nome()
+        );
+
+        usuario = usuarioRepository.save(usuario);
+        return UsuarioResponse.with(usuario);
+    }
+
 }

@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service;
 
+import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 
@@ -14,4 +15,6 @@ public interface UsuarioService {
     List<UsuarioResponse>buscarTodos();
 
     UsuarioResponse buscarPorId(String id);
+
+    UsuarioResponse atualizarUsuario(String id, AtualizarUsuarioRequest dto);
 }

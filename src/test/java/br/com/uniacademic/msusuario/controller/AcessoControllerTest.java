@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.service.impl.AcessoServiceImpl;
@@ -19,8 +20,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -137,4 +137,28 @@ class AcessoControllerTest {
 
         verify(this.acessoService).buscarPorAcesso(anyString());
     }
+
+    @Test
+    void atualizarAcessorDeveAtualizarONomeDoAcesso() throws Exception {
+        String id = ACESSO_RESPONSE_MOCK.id();
+        AcessoAtualizRequest request = new AcessoAtualizRequest(
+                "ALUNO",
+                "Descricao do aluno aqui"
+        );
+        when(this.acessoService.atualizarAccesso(anyString(), any()))
+                .thenReturn(ACESSO_RESPONSE_MOCK);
+
+        this.mockMvc.perform(patch("/api/v1/acessos/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(ACESSO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
+                .andExpect(jsonPath("$.descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
+
+        verify(this.acessoService)
+                .atualizarAccesso(anyString(), any());
+    }
+
 }

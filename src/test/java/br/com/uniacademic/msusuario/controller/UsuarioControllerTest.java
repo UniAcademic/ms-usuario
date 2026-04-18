@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller;
 
+import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.config.TestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
@@ -17,8 +18,7 @@ import static br.com.uniacademic.msusuario.mock.Mock.*;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -143,4 +143,35 @@ public class UsuarioControllerTest {
 
         verify(this.usuarioService, times(1)).buscarTodos();
     }
+
+    @Test
+    void atualizarUsuarioDeveAtualizarUsuarioComSucesso() throws Exception {
+
+        String id = USUARIO_RESPONSE_MOCK.id();
+
+        AtualizarUsuarioRequest request =
+                new AtualizarUsuarioRequest(
+                        "usuario@gmail.com",
+                        "81999999999",
+                        "Usuario Atualizado"
+                );
+
+        when(usuarioService.atualizarUsuario(anyString(), any()))
+                .thenReturn(USUARIO_RESPONSE_MOCK);
+
+        mockMvc.perform(patch("/api/v1/usuarios/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(USUARIO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.email").value(USUARIO_RESPONSE_MOCK.email()))
+                .andExpect(jsonPath("$.celular").value(USUARIO_RESPONSE_MOCK.celular()))
+                .andExpect(jsonPath("$.nome").value(USUARIO_RESPONSE_MOCK.nome()));
+
+        verify(usuarioService)
+                .atualizarUsuario(anyString(), any());
+    }
+
+
 }

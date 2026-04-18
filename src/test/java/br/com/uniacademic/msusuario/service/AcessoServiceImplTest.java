@@ -1,24 +1,29 @@
 package br.com.uniacademic.msusuario.service;
 
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
 import br.com.uniacademic.msusuario.repository.AcessoRepository;
 import br.com.uniacademic.msusuario.service.impl.AcessoServiceImpl;
+import jakarta.validation.Valid;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.MediaType;
 
 import java.util.List;
 import java.util.Optional;
 
-import static br.com.uniacademic.msusuario.mock.Mock.VINCULAR_ACESSOS_REQUEST_MOCK;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
 class AcessoServiceImplTest {
@@ -133,6 +138,54 @@ class AcessoServiceImplTest {
         assertEquals("ADMIN", response.acesso());
         assertEquals("descricao aqui", response.descricao());
 
+        verify(acessoRepository).save(any(Acesso.class));
+    }
+
+
+    @Test
+    void deveLancarExcecaoQuandoAtualizarAcessoNaoEncontrado() {
+
+        String id = "1";
+
+        AcessoAtualizRequest request =
+                new AcessoAtualizRequest("ADMIN", "Testo aquii");
+
+        when(acessoRepository.findById(id))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() ->
+                acessoService.atualizarAccesso(id, request))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("acesso não encontrado");
+
+        verify(acessoRepository).findById(id);
+        verify(acessoRepository, never()).save(any());
+    }
+
+    @Test
+    void deveAtualizarAcessoComSucesso() {
+
+        String id = "1";
+
+        Acesso acesso = Acesso.with(id, "ADMIN", "descricao antiga");
+
+        AcessoAtualizRequest request =
+                new AcessoAtualizRequest("descricao nova", "descricao nova");
+
+        when(acessoRepository.findById(id))
+                .thenReturn(Optional.of(acesso));
+
+        when(acessoRepository.save(any(Acesso.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AcessoResponse response =
+                acessoService.atualizarAccesso(id, request);
+
+        assertNotNull(response);
+        assertEquals("descricao nova", response.descricao());
+        assertEquals("descricao nova", response.acesso());
+
+        verify(acessoRepository).findById(id);
         verify(acessoRepository).save(any(Acesso.class));
     }
 }

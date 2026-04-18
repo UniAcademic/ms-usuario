@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller.api;
 
+import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -10,6 +11,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -90,4 +92,23 @@ public interface UsuarioAPI {
     )
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable String id);
+
+
+    @Operation(
+            summary = "Atualizar usuário por ID",
+            description = "Retorna o usuário Atualizado",
+            responses = {
+                    @ApiResponse(
+                            responseCode = "200",
+                            description = "Usuário atualizado com sucesso",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = UsuarioResponse.class)
+                            )
+                    )
+            }
+    )
+    @PreAuthorize("hasAuthority('SCOPE_USUARIO:ATUALIZAR')")
+    @PatchMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<UsuarioResponse> atualizar(@PathVariable String id, @RequestBody @Valid AtualizarUsuarioRequest dt);
 }
