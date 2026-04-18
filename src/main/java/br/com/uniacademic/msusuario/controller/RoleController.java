@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.api.RoleAPI;
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
@@ -47,5 +48,11 @@ public class RoleController implements RoleAPI {
     public ResponseEntity<Void> vincularAcesso(final String role, final VincularAcessosRequest request) {
         this.roleService.vincularAcessos(role, request);
         return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<RoleResponse> atualizarRole(final String id, final AtualizarRoleRequest request){
+        RoleResponse response = this.roleService.atualizarRole(id, request);
+        return ResponseEntity.ok(response);
     }
 }

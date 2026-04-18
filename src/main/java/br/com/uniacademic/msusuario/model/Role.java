@@ -83,4 +83,14 @@ public class Role {
     public int hashCode() {
         return Objects.hashCode(getId());
     }
+
+    public void atualizaRole(String role, String descricao) {
+        if (role != null && !role.isBlank()) {
+            this.role = role;
+        }
+        if (descricao != null && !descricao.isBlank()) {
+            this.descricao = descricao;
+        }
+    }
+
 }

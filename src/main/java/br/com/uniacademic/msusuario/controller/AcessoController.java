@@ -2,6 +2,7 @@ package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.api.AcessoAPI;
 import br.com.uniacademic.msusuario.controller.dto.PageResponse;
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.service.AcessoService;
@@ -41,6 +42,12 @@ public class AcessoController implements AcessoAPI {
     @Override
     public ResponseEntity<AcessoResponse> buscarPorAcesso(final String acesso) {
         AcessoResponse response = this.acessoService.buscarPorAcesso(acesso);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<AcessoResponse> atualizarAcesso(final String id, final AcessoAtualizRequest request) {
+        AcessoResponse response = this.acessoService.atualizarAccesso(id,request);
         return ResponseEntity.ok(response);
     }
 }

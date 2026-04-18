@@ -46,9 +46,9 @@ public class Usuario {
     @Column(name = "UCU_DATA_CRIACAO", nullable = false)
     private Instant dataCriacao;
 
-    public Usuario(String number, String id, String senha, String mail, String celular, String nome){}
+    public Usuario(){}
 
-    public Usuario(String id, String matricula, String senha, String email, String celular, String nome, Instant dataCriacao, TipoUsuario tipoUsuario, Set<Role> roles) {
+    protected Usuario(String id, String matricula, String senha, String email, String celular, String nome, Instant dataCriacao, TipoUsuario tipoUsuario, Set<Role> roles) {
         this.id = id;
         this.matricula = matricula;
         this.senha = senha;
@@ -60,8 +60,7 @@ public class Usuario {
         this.roles = roles;
     }
 
-    public Usuario() {
-
+    public Usuario(String number, String number1, String number2, String mail, String number3, String nome) {
     }
 
     public static Usuario novo(
@@ -113,6 +112,18 @@ public class Usuario {
         return roles;
     }
 
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setCelular(String celular) {
+        this.celular = celular;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
     public void setId(String id) {
         this.id = id;
     }
@@ -131,6 +142,18 @@ public class Usuario {
     @Override
     public int hashCode() {
         return Objects.hash(id, matricula);
+    }
+
+    public void atualizarDados(String email, String celular, String nome) {
+        if (email != null && !email.isBlank()) {
+            this.email = email;
+        }
+        if (celular != null && !celular.isBlank()) {
+            this.celular = celular;
+        }
+        if (nome != null && !nome.isBlank()) {
+            this.nome = nome;
+        }
     }
 }
 

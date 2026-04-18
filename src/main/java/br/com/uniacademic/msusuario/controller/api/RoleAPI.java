@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller.api;
 
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
@@ -69,4 +70,9 @@ public interface RoleAPI {
     @PreAuthorize("hasAuthority('SCOPE_ROLE:VINCULAR')")
     @PatchMapping("/{role}/acessos")
     ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody @Valid VincularAcessosRequest acessos);
+
+    @Operation(summary = "Atualiza uma role")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:ATUZALIZAR')")
+    @PatchMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<RoleResponse> atualizarRole(@PathVariable String id, @RequestBody @Valid AtualizarRoleRequest request);
 }

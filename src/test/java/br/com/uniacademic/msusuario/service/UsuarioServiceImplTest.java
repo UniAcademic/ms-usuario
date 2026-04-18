@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.service;
 
 import br.com.uniacademic.msusuario.controller.dto.PageResponse;
+import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
@@ -197,5 +198,64 @@ class UsuarioServiceImplTest {
         assertEquals(1, pageResponse.totalPages());
 
         verify(usuarioRepository).findAll(any(Pageable.class));
+    }
+
+    @Test
+    void deveAtualizarUsuarioComSucesso() {
+
+        String id = "1";
+
+        Usuario usuario = new Usuario();
+        usuario.setId(id);
+        usuario.setEmail("antigo@email.com");
+        usuario.setNome("Nome Antigo");
+        usuario.setCelular("111111");
+
+        AtualizarUsuarioRequest request =
+                new AtualizarUsuarioRequest(
+                        "novo@email.com",
+                        "999999",
+                        "Novo Nome"
+                );
+
+        when(usuarioRepository.findById(id))
+                .thenReturn(Optional.of(usuario));
+
+        when(usuarioRepository.save(any(Usuario.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        UsuarioResponse response =
+                usuarioService.atualizarUsuario(id, request);
+
+        verify(usuarioRepository).findById(id);
+        verify(usuarioRepository).save(any(Usuario.class));
+
+        assertNotNull(response);
+        assertEquals("novo@email.com", response.email());
+        assertEquals("999999", response.celular());
+        assertEquals("Novo Nome", response.nome());
+    }
+
+    @Test
+    void deveLancarExcecaoAoAtualizarUsuarioQuandoNaoEncontrado() {
+
+        String id = "1";
+
+        AtualizarUsuarioRequest request =
+                new AtualizarUsuarioRequest(
+                        "novo@email.com",
+                        "999999",
+                        "Novo Nome"
+                );
+
+        when(usuarioRepository.findById(id))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> usuarioService.atualizarUsuario(id, request))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("Usuário não encontrado");
+
+        verify(usuarioRepository).findById(id);
+        verify(usuarioRepository, never()).save(any());
     }
 }

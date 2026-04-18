@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service;
 
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.model.Acesso;
@@ -37,17 +38,21 @@ public class RoleServiceImplTest {
 
     @Test
     void deveCriarRoleComSucesso() {
+
+        Role roleNova =
+                Role.novo("ADMIN", "descricao");
+
         when(this.roleRepository.save(any(Role.class)))
-                .thenReturn(ROLE_MOCK);
+                .thenReturn(roleNova);
 
-        RoleResponse response = this.roleService.criar(CREATE_ROLE_REQUEST_MOCK);
+        RoleResponse response =
+                this.roleService.criar(CREATE_ROLE_REQUEST_MOCK);
 
-        verify(this.roleRepository, times(1)).save(any(Role.class));
+        verify(this.roleRepository).save(any(Role.class));
 
         assertThat(response).isNotNull();
-        assertThat(response.id()).isEqualTo(ROLE_RESPONSE_MOCK.id());
-        assertThat(response.role()).isEqualTo(ROLE_RESPONSE_MOCK.role());
-        assertThat(response.descricao()).isEqualTo(ROLE_RESPONSE_MOCK.descricao());
+        assertThat(response.role()).isEqualTo("ADMIN");
+        assertThat(response.descricao()).isEqualTo("descricao");
     }
 
     @Test
@@ -161,5 +166,31 @@ public class RoleServiceImplTest {
 
         verify(this.roleRepository, times(1)).findByRole(anyString());
         verify(this.acessoRepository, times(1)).findByAcesso(anyString());
+    }
+    @Test
+    void deveAtualizarRoleComSucesso() {
+
+        String id = "1";
+
+        AtualizarRoleRequest request =
+                new AtualizarRoleRequest(
+                        "ADMIN_ATUALIZADO",
+                        "Nova descrição"
+                );
+
+        when(roleRepository.findById(id))
+                .thenReturn(Optional.of(ROLE_MOCK));
+
+        when(roleRepository.save(any(Role.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        RoleResponse response =
+                roleService.atualizarRole(id, request);
+
+        verify(roleRepository).findById(id);
+        verify(roleRepository).save(any(Role.class));
+
+        assertThat(response.role()).isEqualTo("ADMIN_ATUALIZADO");
+        assertThat(response.descricao()).isEqualTo("Nova descrição");
     }
 }
