@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -127,20 +128,20 @@ public class UsuarioControllerTest {
 
     @Test
     void deveBuscarTodosUsuariosComSucesso() throws Exception{
-        when(this.usuarioService.buscarTodos())
-                .thenReturn(USUARIO_RESPONSE_LIST_MOCK);
+        when(this.usuarioService.buscarTodos(PAGEABLE_MOCK))
+                .thenReturn(PAGE_USUARIO_MOCK);
 
         this.mockMvc.perform(get("/api/v1/usuarios")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(3)))
-                .andExpect(jsonPath("$.[0].id").value(USUARIO_RESPONSE_MOCK.id()))
-                .andExpect(jsonPath("$.[0].matricula").value(USUARIO_RESPONSE_MOCK.matricula()))
-                .andExpect(jsonPath("$.[0].email").value(USUARIO_RESPONSE_MOCK.email()))
-                .andExpect(jsonPath("$.[0].celular").value(USUARIO_RESPONSE_MOCK.celular()))
-                .andExpect(jsonPath("$.[0].nome").value(USUARIO_RESPONSE_MOCK.nome()));
+                .andExpect(jsonPath("$.content", hasSize(1)))
+                .andExpect(jsonPath("$.content[0].id").value(USUARIO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.content[0].matricula").value(USUARIO_RESPONSE_MOCK.matricula()))
+                .andExpect(jsonPath("$.content[0].email").value(USUARIO_RESPONSE_MOCK.email()))
+                .andExpect(jsonPath("$.content[0].celular").value(USUARIO_RESPONSE_MOCK.celular()))
+                .andExpect(jsonPath("$.content[0].nome").value(USUARIO_RESPONSE_MOCK.nome()));
 
-        verify(this.usuarioService, times(1)).buscarTodos();
+        verify(this.usuarioService, times(1)).buscarTodos(any(Pageable.class));
     }
 }

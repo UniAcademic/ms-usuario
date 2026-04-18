@@ -2,8 +2,8 @@ package br.com.uniacademic.msusuario.service;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface UsuarioService {
 
@@ -11,7 +11,7 @@ public interface UsuarioService {
 
     UsuarioResponse buscarPorMatricula(String matricula);
 
-    List<UsuarioResponse>buscarTodos();
+    Page<UsuarioResponse> buscarTodos(Pageable pageable);
 
     UsuarioResponse buscarPorId(String id);
 }
