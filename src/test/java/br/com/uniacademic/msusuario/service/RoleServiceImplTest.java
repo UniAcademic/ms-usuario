@@ -157,7 +157,7 @@ public class RoleServiceImplTest {
 
         assertThatThrownBy(() -> this.roleService.vincularAcessos("ADMIN", VINCULAR_ACESSOS_REQUEST_MOCK))
                 .isInstanceOf(RecursoNaoEncontradoException.class)
-                .hasMessage("Acesso não encontrado");
+                .hasMessage("Acesso não encontrado:" + "READ");
 
         verify(this.roleRepository, times(1)).findByRole(anyString());
         verify(this.acessoRepository, times(1)).findByAcesso(anyString());

@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public interface AcessoAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = AcessoResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ACESSO:CRIAR')")
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<AcessoResponse> criar(@RequestBody @Valid CreateAcessoRequest request);
 
@@ -33,6 +35,7 @@ public interface AcessoAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = AcessoResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ACESSO:CONSULTAR')")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<List<AcessoResponse>> buscarTodos();
 
@@ -42,6 +45,7 @@ public interface AcessoAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = AcessoResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ACESSO:CONSULTAR')")
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<AcessoResponse> buscarPorId(@PathVariable String id);
 
@@ -51,6 +55,7 @@ public interface AcessoAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = AcessoResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ACESSO:CONSULTAR')")
     @GetMapping(value = "/acesso/{acesso}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<AcessoResponse> buscarPorAcesso(@PathVariable String acesso);
 }

@@ -14,11 +14,13 @@ public final class UrlUtils {
             PathPatternRequestMatcher.withDefaults()
                     .matcher(HttpMethod.POST, "/api/v1/auth/**"),
             PathPatternRequestMatcher.withDefaults()
-                    .matcher(HttpMethod.POST, "/api/v1/usuarios/**"),
+                    .matcher(HttpMethod.POST, "/api/v1/acessos/**"),
             PathPatternRequestMatcher.withDefaults()
-                    .matcher(HttpMethod.GET, "/api/v1/usuarios/**"),
+                    .matcher(HttpMethod.GET, "/api/v1/acessos/**"),
             PathPatternRequestMatcher.withDefaults()
                     .matcher(HttpMethod.PATCH, "/api/v1/roles/**"),
+            PathPatternRequestMatcher.withDefaults()
+                    .matcher(HttpMethod.GET, "/api/v1/roles/**"),
 
             PathPatternRequestMatcher.withDefaults()
                     .matcher("/v3/api-docs/**"),

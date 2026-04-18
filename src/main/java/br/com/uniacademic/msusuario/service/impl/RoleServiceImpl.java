@@ -58,7 +58,7 @@ public class RoleServiceImpl implements RoleService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada"));
         List<Acesso> acessos = dto.acessos().stream()
                 .map(acesso -> this.acessoRepository.findByAcesso(acesso.toUpperCase())
-                        .orElseThrow(() -> new RecursoNaoEncontradoException("Acesso não encontrado")))
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Acesso não encontrado:" + acesso)))
                 .toList();
 
         role.adicionarAcessos(acessos);
