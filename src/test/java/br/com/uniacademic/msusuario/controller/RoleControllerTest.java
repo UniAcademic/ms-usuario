@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller;
 
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.config.TestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
@@ -162,4 +163,32 @@ public class RoleControllerTest {
 
         verify(this.roleService, times(1)).vincularAcessos(anyString() ,any(VincularAcessosRequest.class));
     }
+
+    @Test
+    void atualizarRoleDeveAtualizarONomeDoRole() throws Exception {
+
+        String id = ROLE_RESPONSE_MOCK.id();
+
+        AtualizarRoleRequest request =
+                new AtualizarRoleRequest(
+                        "ALUNO",
+                        "Descricao do aluno aqui"
+                );
+
+        when(this.roleService.atualizarRole(anyString(), any()))
+                .thenReturn(ROLE_RESPONSE_MOCK);
+
+        this.mockMvc.perform(patch("/api/v1/roles/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(ROLE_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.role").value(ROLE_RESPONSE_MOCK.role()))
+                .andExpect(jsonPath("$.descricao").value(ROLE_RESPONSE_MOCK.descricao()));
+
+        verify(this.roleService)
+                .atualizarRole(anyString(), any());
+    }
+
 }

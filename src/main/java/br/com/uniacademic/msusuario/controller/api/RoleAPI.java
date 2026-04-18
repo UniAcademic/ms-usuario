@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller.api;
 
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
@@ -11,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -63,4 +65,9 @@ public interface RoleAPI {
     )
     @PatchMapping("/{role}/acessos")
     ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody @Valid VincularAcessosRequest acessos);
+
+    @Operation(summary = "Atualiza uma role")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:ATUZALIZAR')")
+    @PatchMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<RoleResponse> atualizarRole(@PathVariable String id, @RequestBody @Valid AtualizarRoleRequest request);
 }
