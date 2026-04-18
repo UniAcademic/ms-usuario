@@ -10,7 +10,7 @@ public record CreateAcessoRequest(
         String acesso,
 
         @NotBlank(message = "Descrição não pode estar em branco.")
-        @Size(min = 1, max = 50, message = "Descrição deve ter no máximo 500 caracteres.")
+        @Size(min = 1, max = 500, message = "Descrição deve ter no máximo 500 caracteres.")
         String descricao
 ) {
 }

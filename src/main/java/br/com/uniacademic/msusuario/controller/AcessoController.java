@@ -1,16 +1,18 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.api.AcessoAPI;
+import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.service.AcessoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -26,9 +28,9 @@ public class AcessoController implements AcessoAPI {
     }
 
     @Override
-    public ResponseEntity<List<AcessoResponse>> buscarTodos() {
-        List<AcessoResponse> response = this.acessoService.buscarTodos();
-        return ResponseEntity.ok(response);
+    public ResponseEntity<PageResponse<AcessoResponse>> buscarTodos(final Pageable pageable) {
+        Page<AcessoResponse> page = this.acessoService.buscarTodos(pageable);
+        return ResponseEntity.ok(PageResponse.of(page));
     }
 
     @Override

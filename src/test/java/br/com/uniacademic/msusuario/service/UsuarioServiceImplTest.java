@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.service;
 
+import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
@@ -178,30 +180,24 @@ class UsuarioServiceImplTest {
         Usuario usuario = new Usuario();
         usuario.setId("1");
 
-        when(usuarioRepository.findAll())
-                .thenReturn(List.of(usuario));
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("matricula").ascending());
+        Page<Usuario> pageUsuarios = new PageImpl<>(List.of(usuario), pageable, 1);
 
-        List<UsuarioResponse> response =
-                usuarioService.buscarTodos();
+        when(usuarioRepository.findAll(pageable))
+                .thenReturn(pageUsuarios);
 
-        assertNotNull(response);
-        assertEquals(1, response.size());
+        Page<UsuarioResponse> page =
+                usuarioService.buscarTodos(pageable);
+        PageResponse<UsuarioResponse> pageResponse = PageResponse.of(page);
 
-        verify(usuarioRepository).findAll();
-    }
+        assertNotNull(pageResponse);
+        assertEquals(1, pageResponse.content().size());
+        assertEquals(0, pageResponse.pageNumber());
+        assertEquals(10, pageResponse.pageSize());
+        assertEquals(1, pageResponse.totalElements());
+        assertEquals(1, pageResponse.totalPages());
 
-    @Test
-    void deveLancarExcecaoQuandoNaoExistirUsuarios() {
-
-        when(usuarioRepository.findAll())
-                .thenReturn(List.of());
-
-        assertThrows(
-                RecursoNaoEncontradoException.class,
-                () -> usuarioService.buscarTodos()
-        );
-
-        verify(usuarioRepository).findAll();
+        verify(usuarioRepository).findAll(any(Pageable.class));
     }
 
     @Test

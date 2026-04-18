@@ -8,6 +8,8 @@ import br.com.uniacademic.msusuario.model.Acesso;
 import br.com.uniacademic.msusuario.repository.AcessoRepository;
 import br.com.uniacademic.msusuario.service.AcessoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -35,10 +37,9 @@ public class AcessoServiceImpl implements AcessoService {
     }
 
     @Override
-    public List<AcessoResponse> buscarTodos() {
-        return this.acessoRepository.findAll().stream()
-                .map(AcessoResponse::with)
-                .toList();
+    public Page<AcessoResponse> buscarTodos(final Pageable pageable) {
+        return this.acessoRepository.findAll(pageable)
+                .map(AcessoResponse::with);
     }
 
     @Override

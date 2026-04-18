@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -21,6 +22,9 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -61,19 +65,19 @@ class AcessoControllerTest {
 
     @Test
     void deveBuscarTodos() throws Exception{
-        when(this.acessoService.buscarTodos())
-                .thenReturn(ACESSO_RESPONSE_LIST_MOCK);
+        when(this.acessoService.buscarTodos(PAGEABLE_MOCK2))
+                .thenReturn(PAGE_ACESSO_MOCK);
 
         this.mockMvc.perform(get("/api/v1/acessos")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$.[0].id").value(ACESSO_RESPONSE_MOCK.id()))
-                .andExpect(jsonPath("$.[0].acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
-                .andExpect(jsonPath("$.[0].descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
+                .andExpect(jsonPath("$.content", hasSize(2)))
+                .andExpect(jsonPath("$.content[0].id").value(ACESSO_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$.content[0].acesso").value(ACESSO_RESPONSE_MOCK.acesso()))
+                .andExpect(jsonPath("$.content[0].descricao").value(ACESSO_RESPONSE_MOCK.descricao()));
 
-        verify(this.acessoService).buscarTodos();
+        verify(this.acessoService, times(1)).buscarTodos(any(Pageable.class));
     }
 
     @Test

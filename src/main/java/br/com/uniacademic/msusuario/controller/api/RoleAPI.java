@@ -27,6 +27,7 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:CRIAR')")
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<RoleResponse> criar(@RequestBody @Valid CreateRoleRequest request);
 
@@ -36,6 +37,7 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:CONSULTAR')")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<List<RoleResponse>> buscarTodos();
 
@@ -45,6 +47,7 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:CONSULTAR')")
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<RoleResponse> buscarPorId(@PathVariable String id);
 
@@ -54,6 +57,7 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:CONSULTAR')")
     @GetMapping(value = "/role/{role}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<RoleResponse> buscarPorRole(@PathVariable String role);
 
@@ -63,6 +67,7 @@ public interface RoleAPI {
                             content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:VINCULAR')")
     @PatchMapping("/{role}/acessos")
     ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody @Valid VincularAcessosRequest acessos);
 

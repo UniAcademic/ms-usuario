@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller.api;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
+import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -9,12 +10,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Tag(name = "Usuario", description = "Gerenciamento de usuarios do sistema")
 @RequestMapping("/api/v1/usuarios")
@@ -34,6 +36,7 @@ public interface UsuarioAPI {
                     )
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_USUARIO:CRIAR')")
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponse> criar(@RequestBody @Valid CreateUsuarioRequest request);
 
@@ -56,6 +59,7 @@ public interface UsuarioAPI {
                     )
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_USUARIO:CONSULTAR')")
     @GetMapping(value = "/matricula/{matricula}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponse> buscarPorMatricula(@PathVariable String matricula);
 
@@ -73,8 +77,11 @@ public interface UsuarioAPI {
                     )
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_USUARIO:CONSULTAR')")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<List<UsuarioResponse>> buscarTodos();
+    ResponseEntity<PageResponse<UsuarioResponse>> buscarTodos(
+            @PageableDefault(size = 10, sort = "matricula", direction = Sort.Direction.ASC) Pageable pageable
+    );
 
     @Operation(
             summary = "Buscar usuário por ID",
@@ -90,6 +97,7 @@ public interface UsuarioAPI {
                     )
             }
     )
+    @PreAuthorize("hasAuthority('SCOPE_USUARIO:CONSULTAR')")
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable String id);
 

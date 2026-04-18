@@ -14,10 +14,11 @@ import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.repository.UsuarioRepository;
 import br.com.uniacademic.msusuario.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -62,15 +63,9 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
     }
 
-    public List<UsuarioResponse> buscarTodos() {
-        List<Usuario> usuarios = this.usuarioRepository.findAll();
-
-        if (usuarios.isEmpty()){
-            throw  new RecursoNaoEncontradoException("Nenhum usuário encontrado");
-        }
-        return usuarios.stream()
-                .map(UsuarioResponse::with)
-                .toList();
+    public Page<UsuarioResponse> buscarTodos(final Pageable pageable) {
+        return this.usuarioRepository.findAll(pageable)
+                .map(UsuarioResponse::with);
     }
 
     public UsuarioResponse atualizarUsuario(String id, AtualizarUsuarioRequest dto) {

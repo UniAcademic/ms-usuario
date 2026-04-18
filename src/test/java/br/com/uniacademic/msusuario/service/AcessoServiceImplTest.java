@@ -1,10 +1,12 @@
 package br.com.uniacademic.msusuario.service;
 
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
+import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
+import br.com.uniacademic.msusuario.model.Usuario;
 import br.com.uniacademic.msusuario.repository.AcessoRepository;
 import br.com.uniacademic.msusuario.service.impl.AcessoServiceImpl;
 import jakarta.validation.Valid;
@@ -14,6 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
+import org.springframework.data.domain.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -107,22 +110,26 @@ class AcessoServiceImplTest {
 
         Acesso acesso = Acesso.novo("ADMIN", "descricao aqui");
 
-        when(acessoRepository.findAll())
-                .thenReturn(List.of(acesso));
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("matricula").ascending());
+        Page<Acesso> pageAcessos = new PageImpl<>(List.of(acesso), pageable, 1);
+        when(acessoRepository.findAll(pageable))
+                .thenReturn(pageAcessos);
 
-        List<AcessoResponse> response =
-                acessoService.buscarTodos();
+        Page<AcessoResponse> response = acessoService.buscarTodos(pageable);
+        PageResponse<AcessoResponse> pageResponse = PageResponse.of(response);
 
-        assertNotNull(response);
-        assertEquals(1, response.size());
-        assertEquals("ADMIN", response.get(0).acesso());
+        assertNotNull(pageResponse);
+        assertEquals(1, pageResponse.content().size());
+        assertEquals(0, pageResponse.pageNumber());
+        assertEquals(10, pageResponse.pageSize());
+        assertEquals(1, pageResponse.totalElements());
+        assertEquals(1, pageResponse.totalPages());
 
-        verify(acessoRepository).findAll();
+        verify(acessoRepository).findAll(any(Pageable.class));
     }
 
     @Test
     void deveCriarAcesso() {
-
         CreateAcessoRequest dto =
                 new CreateAcessoRequest("ADMIN", "descricao aqui");
 
