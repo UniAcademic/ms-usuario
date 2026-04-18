@@ -1,0 +1,35 @@
+spring:
+  banner:
+    location: classpath:/templates/banner-dsv.txt
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/usuario_db_dsv}
+    username: ${DB_USERNAME:docker}
+    password: ${DB_PASSWORD:docker}
+    driver-class-name: org.postgresql.Driver
+    #hikari:
+      #maximum-pool-size: 5
+      #minimum-idle: 2
+      #connection-timeout: 20000
+      #idle-timeout: 300000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: 5672
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: ${RABBITMQ_VHOST}
+
+uc:
+  auth:
+    access-token:
+      secret: ${JWT_SECRET}
+      expiration-time: 1800000
+    refresh-token:
+      expiration-time: 604800000
+      cleanup-cron: "0 0 0 * * *"
+  rabbitmq:
+    exchange:  ms-usuario-exchange
+    routing-key: ms-usuario-routingkey
