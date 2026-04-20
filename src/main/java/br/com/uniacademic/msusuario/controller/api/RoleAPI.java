@@ -41,6 +41,16 @@ public interface RoleAPI {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<List<RoleResponse>> buscarTodos();
 
+    @Operation(summary = "Busca todas as roles com os seus acessos", description = "Busca todas as roles com os seus acessos.",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "Busca realizada com sucesso.",
+                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = RoleResponse.class)))
+            }
+    )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:CONSULTAR')")
+    @GetMapping(value = "/acessos",  produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<List<RoleResponse>> buscarRolesAcessos();
+
     @Operation(summary = "Busca role por id.", description = "Busca uma role por id no sistema.",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Busca realizada com sucesso.",

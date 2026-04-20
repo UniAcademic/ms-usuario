@@ -33,6 +33,12 @@ public class RoleController implements RoleAPI {
     }
 
     @Override
+    public ResponseEntity<List<RoleResponse>> buscarRolesAcessos() {
+        List<RoleResponse> response = this.roleService.buscarRolesAcessos();
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
     public ResponseEntity<RoleResponse> buscarPorId(final String id) {
         RoleResponse response = this.roleService.buscarPorId(id);
         return ResponseEntity.ok(response);
