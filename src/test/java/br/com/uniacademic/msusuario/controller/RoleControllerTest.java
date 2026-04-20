@@ -2,7 +2,7 @@ package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
-import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.service.impl.RoleServiceImpl;
@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = RoleController.class
         //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
 )
-@Import(TestsConfiguration.class)
+@Import(UnitTestsConfiguration.class)
 public class RoleControllerTest {
 
     @Autowired

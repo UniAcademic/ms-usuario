@@ -1,0 +1,71 @@
+CREATE SEQUENCE IF NOT EXISTS seq_matricula
+    START WITH 4
+    INCREMENT BY 1
+    MINVALUE 1
+    NO MAXVALUE
+    CACHE 1;
+
+-- ========================
+-- ACESSOS
+-- ========================
+INSERT INTO UC_ACESSO (UCA_ID, UCA_ACESSO, UCA_DESCRICAO) VALUES
+('f47ac10b58cc4372a5670e02b2c3d479', 'SCOPE_USUARIO:CRIAR',   'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('9a1c3d5e7f8b4a2c9d6e1f0a3b5c7d8e', 'SCOPE_USUARIO:ATUALIZAR',  'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('2c6f8e1a4b3d9c7e5f0a2b1d6c8e9f0a', 'SCOPE_USUARIO:CONSULTAR',  'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('7d3c2b1a9e8f6c5b4a3d2e1f0a9c8b7d', 'SCOPE_ROLE:CRIAR', 'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('a1b2c3d4e5f67890abcdef1234567890', 'SCOPE_ROLE:ATUZALIZAR', 'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('0f1e2d3c4b5a69788766554433221100', 'SCOPE_ROLE:CONSULTAR', 'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('1234567890abcdef1234567890abcdef', 'SCOPE_ROLE:VINCULAR', 'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('abcdefabcdefabcdefabcdefabcdefab', 'SCOPE_ACESSO:CRIAR', 'DESCRIÇAO ALEATÓRIA PARA TESTESs'),
+('9f8e7d6c5b4a39281716151413121110', 'SCOPE_ACESSO:ATUZALIZAR', 'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('11223344556677889900aabbccddeeff', 'SCOPE_ACESSO:CONSULTAR', 'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('ffeeddccbbaa00998877665544332211', 'SCOPE_STATUS:STATUS', 'DESCRIÇAO ALEATÓRIA PARA TESTES');
+
+-- ========================
+-- ROLES
+-- ========================
+INSERT INTO UC_ROLE (UCR_ID, UCR_ROLE, UCR_DESCRICAO) VALUES
+('aa55aa55aa55aa55aa55aa55aa55aa55', 'ADMINISTRADOR',   'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d', 'ALUNO',  'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('cafebabedeadbeef0011223344556677', 'PROFESSOR',  'DESCRIÇAO ALEATÓRIA PARA TESTES'),
+('deadbeefcafebabe8899aabbccddeeff', 'COORDENADOR',  'DESCRIÇAO ALEATÓRIA PARA TESTES');
+
+-- ========================
+-- ROLE <-> ACESSO
+-- ========================
+INSERT INTO UC_ROLE_ACESSO (USRA_ROLE_ID, USRA_ACESSO_ID) VALUES
+('aa55aa55aa55aa55aa55aa55aa55aa55', 'f47ac10b58cc4372a5670e02b2c3d479'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '9a1c3d5e7f8b4a2c9d6e1f0a3b5c7d8e'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '2c6f8e1a4b3d9c7e5f0a2b1d6c8e9f0a'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '7d3c2b1a9e8f6c5b4a3d2e1f0a9c8b7d'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', 'a1b2c3d4e5f67890abcdef1234567890'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '0f1e2d3c4b5a69788766554433221100'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '1234567890abcdef1234567890abcdef'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', 'abcdefabcdefabcdefabcdefabcdefab'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '9f8e7d6c5b4a39281716151413121110'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', '11223344556677889900aabbccddeeff'),
+('aa55aa55aa55aa55aa55aa55aa55aa55', 'ffeeddccbbaa00998877665544332211');
+
+-- ========================
+-- USUARIOS
+-- ========================
+-- senha = BCrypt de "Senha@123"
+INSERT INTO UC_USUARIO (UCU_ID, UCU_MATRICULA, UCU_SENHA, UCU_EMAIL, UCU_CELULAR, UCU_NOME, UCU_TIPO_USUARIO, UCU_DATA_CRIACAO) VALUES
+('00112233445566778899aabbccddeeff', '00000001', '$2a$10$bSqsrObsDzwxKJqQfDZju.EqHDiQpz.VrghemuP6gqlWkAZfZRMEW', 'admin@uniacademic.com',  '81999990001', 'Admin Sistema', 'ADMINISTRADOR',  NOW()),
+('ffeeddccbbaa99887766554433221100', '00000002', '$2a$10$bSqsrObsDzwxKJqQfDZju.EqHDiQpz.VrghemuP6gqlWkAZfZRMEW', 'joao@uniacademic.com',   '81999990002', 'João Silva',    'ALUNO', NOW()),
+('abcdef1234567890fedcba0987654321', '00000003', '$2a$10$bSqsrObsDzwxKJqQfDZju.EqHDiQpz.VrghemuP6gqlWkAZfZRMEW', 'maria@uniacademic.com',  '81999990003', 'Maria Souza',   'PROFESSOR', NOW());
+
+-- ========================
+-- USUARIO <-> ROLE
+-- ========================
+INSERT INTO UC_USER_ROLE (USUR_USER_ID, USUR_ROLE_ID) VALUES
+('00112233445566778899aabbccddeeff', 'aa55aa55aa55aa55aa55aa55aa55aa55'),
+('ffeeddccbbaa99887766554433221100', '1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d'),
+('abcdef1234567890fedcba0987654321', 'cafebabedeadbeef0011223344556677');
+
+-- ========================
+-- REFRESH TOKENS
+-- ========================
+INSERT INTO UC_REFRESH_TOKEN (UCRT_ID, UCRT_TOKEN, UCRT_USUARIO_ID, UCRT_EXPIRACAO, UCRT_REVOGADO, UCRT_DATA_CRIACAO) VALUES
+('8b1a9953c4614296a827abf8c47804d7', 'refresh-token-admin-valido',  '00112233445566778899aabbccddeeff', NOW() + INTERVAL '7 days', false, NOW()),
+('3f0a1c9e7d2b4a6f8c5e1d0b9a7c6e2f', 'refresh-token-joao-expirado', 'ffeeddccbbaa99887766554433221100', NOW() - INTERVAL '1 day',  false, NOW());

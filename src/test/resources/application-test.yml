@@ -1,0 +1,34 @@
+spring:
+  banner:
+    location: classpath:/templates/banner-dsv.txt
+  datasource:
+    # Sobrescrito pelo @DynamicPropertySource do Testcontainers
+    url: jdbc:postgresql://localhost:5432/testdb
+    username: test
+    password: test
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+
+  rabbitmq:
+    # Sobrescrito pelo @DynamicPropertySource do Testcontainers
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+
+uc:
+  auth:
+    access-token:
+      secret: testsecretkeyapenasparatestes12345678901234567890123456789012
+      expiration-time: 1800000
+    refresh-token:
+      expiration-time: 604800000
+      cleanup-cron: "0 0 0 * * *"
+  rabbitmq:
+    exchange: ms-usuario-exchange
+    routing-key: ms-usuario-routingkey
