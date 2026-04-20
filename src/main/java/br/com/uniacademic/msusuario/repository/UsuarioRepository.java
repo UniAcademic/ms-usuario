@@ -20,6 +20,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, String> {
     """)
     Optional<Usuario> findByMatriculaComAcessos(String matricula);
 
+    boolean existsByEmail(String email);
 
     @Query(value = "SELECT nextval('seq_matricula')", nativeQuery = true)
     Long gerarProximaMatricula();

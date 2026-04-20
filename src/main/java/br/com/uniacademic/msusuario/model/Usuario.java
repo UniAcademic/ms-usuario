@@ -22,7 +22,7 @@ public class Usuario {
     @Column(name = "UCU_SENHA", nullable = false, length = 254)
     private String senha;
 
-    @Column(name = "UCU_EMAIL", nullable = false, length = 254)
+    @Column(name = "UCU_EMAIL", nullable = false, length = 254, unique = true)
     private String email;
 
     @Column(name = "UCU_CELULAR", length = 11)

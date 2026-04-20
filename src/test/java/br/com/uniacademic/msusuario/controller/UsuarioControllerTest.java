@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
+import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.config.TestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
@@ -56,6 +57,22 @@ public class UsuarioControllerTest {
                 .andExpect(jsonPath("$.email").value(USUARIO_RESPONSE_MOCK.email()))
                 .andExpect(jsonPath("$.celular").value(USUARIO_RESPONSE_MOCK.celular()))
                 .andExpect(jsonPath("$.nome").value(USUARIO_RESPONSE_MOCK.nome()));
+
+        verify(this.usuarioService, times(1)).criar(any(CreateUsuarioRequest.class));
+    }
+
+    @Test
+    void criarUsuarioRetornaNegocioException() throws Exception {
+        when(this.usuarioService.criar(CREATE_USUARIO_REQUEST_MOCK)).
+                thenThrow(new NegocioException("Email já cadastrado"));
+
+        this.mockMvc.perform(post("/api/v1/usuarios")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(CREATE_USUARIO_REQUEST_MOCK)))
+                .andDo(print())
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.mensagem").value("Email já cadastrado"));
 
         verify(this.usuarioService, times(1)).criar(any(CreateUsuarioRequest.class));
     }
@@ -174,5 +191,28 @@ public class UsuarioControllerTest {
                 .atualizarUsuario(anyString(), any());
     }
 
+    @Test
+    void atualizarUsuarioRetornaNegocioException() throws Exception {
+        String id = USUARIO_RESPONSE_MOCK.id();
 
+        AtualizarUsuarioRequest request =
+                new AtualizarUsuarioRequest(
+                        "usuario@gmail.com",
+                        "81999999999",
+                        "Usuario Atualizado"
+                );
+
+        when(this.usuarioService.atualizarUsuario(id, request)).
+                thenThrow(new NegocioException("Email já cadastrado"));
+
+        this.mockMvc.perform(patch("/api/v1/usuarios/{id}", id)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(request)))
+                .andDo(print())
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.mensagem").value("Email já cadastrado"));
+
+        verify(this.usuarioService, times(1)).atualizarUsuario(anyString(), any(AtualizarUsuarioRequest.class));
+    }
 }
