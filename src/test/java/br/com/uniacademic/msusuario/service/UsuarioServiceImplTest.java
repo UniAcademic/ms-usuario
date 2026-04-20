@@ -3,6 +3,7 @@ package br.com.uniacademic.msusuario.service;
 import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
+import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
@@ -83,6 +84,33 @@ class UsuarioServiceImplTest {
         verify(roleRepository).findByRole("ADMIN");
         verify(passwordEncoder).encode("123");
         verify(usuarioRepository).save(any(Usuario.class));
+    }
+
+    @Test
+    void criarUmUsuarioRetornaNegocioException() {
+        when(usuarioRepository.existsByEmail(anyString()))
+                .thenReturn(true);
+
+        RoleRequest roleRequest = new RoleRequest("aluno");
+
+        CreateUsuarioRequest dto =
+                new CreateUsuarioRequest(
+                        "123",
+                        "teste@email.com",
+                        "889999999",
+                        "João",
+                        TipoUsuario.ALUNO,
+                        Set.of(roleRequest)
+                );
+
+        assertThatThrownBy(() -> usuarioService.criar(dto))
+                .isInstanceOf(NegocioException.class)
+                .hasMessage("Email já cadastrado");
+
+        verify(usuarioRepository, never()).gerarProximaMatricula();
+        verify(roleRepository, never()).findByRole(anyString());
+        verify(passwordEncoder, never()).encode("anyString()");
+        verify(usuarioRepository, never()).save(any(Usuario.class));
     }
 
     @Test
@@ -234,6 +262,36 @@ class UsuarioServiceImplTest {
         assertEquals("novo@email.com", response.email());
         assertEquals("999999", response.celular());
         assertEquals("Novo Nome", response.nome());
+    }
+
+    @Test
+    void atualizarUsuarioNegocioException() {
+        String id = "1";
+
+        Usuario usuario = new Usuario();
+        usuario.setId(id);
+        usuario.setEmail("antigo@email.com");
+        usuario.setNome("Nome Antigo");
+        usuario.setCelular("111111");
+
+        AtualizarUsuarioRequest request =
+                new AtualizarUsuarioRequest(
+                        "novo@email.com",
+                        "999999",
+                        "Novo Nome"
+                );
+
+        when(usuarioRepository.findById(id))
+                .thenReturn(Optional.of(usuario));
+        when(usuarioRepository.existsByEmail(request.email()))
+                .thenReturn(true);
+
+        assertThatThrownBy(() -> usuarioService.atualizarUsuario(id, request))
+                .isInstanceOf(NegocioException.class)
+                .hasMessage("Email já cadastrado");
+
+        verify(usuarioRepository, times(1)).findById(id);
+        verify(usuarioRepository, never()).save(any(Usuario.class));
     }
 
     @Test
