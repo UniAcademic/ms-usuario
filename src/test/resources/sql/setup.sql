@@ -46,7 +46,8 @@ INSERT INTO UC_ROLE_ACESSO (USRA_ROLE_ID, USRA_ACESSO_ID) VALUES
 ('aa55aa55aa55aa55aa55aa55aa55aa55', 'abcdefabcdefabcdefabcdefabcdefab'),
 ('aa55aa55aa55aa55aa55aa55aa55aa55', '9f8e7d6c5b4a39281716151413121110'),
 ('aa55aa55aa55aa55aa55aa55aa55aa55', '11223344556677889900aabbccddeeff'),
-('aa55aa55aa55aa55aa55aa55aa55aa55', 'ffeeddccbbaa00998877665544332211');
+('aa55aa55aa55aa55aa55aa55aa55aa55', 'ffeeddccbbaa00998877665544332211'),
+('0f1e2d3c4b5a69788766554433221100', '4d403029ba90497491f86b018142abb9');
 
 -- ========================
 -- USUARIOS

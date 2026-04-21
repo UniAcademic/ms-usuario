@@ -28,12 +28,6 @@ public class RoleController implements RoleAPI {
 
     @Override
     public ResponseEntity<List<RoleResponse>> buscarTodos() {
-        List<RoleResponse> response = this.roleService.buscarTodos();
-        return ResponseEntity.ok(response);
-    }
-
-    @Override
-    public ResponseEntity<List<RoleResponse>> buscarRolesAcessos() {
         List<RoleResponse> response = this.roleService.buscarRolesAcessos();
         return ResponseEntity.ok(response);
     }
