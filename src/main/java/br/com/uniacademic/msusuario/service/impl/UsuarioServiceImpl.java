@@ -2,6 +2,7 @@ package br.com.uniacademic.msusuario.service.impl;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
+import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
@@ -33,8 +34,11 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public UsuarioResponse criar(final CreateUsuarioRequest dto) {
+        if (this.usuarioRepository.existsByEmail(dto.email())) {
+            throw new NegocioException("Email já cadastrado");
+        }
 
-        Long numero = usuarioRepository.gerarProximaMatricula();
+        Long numero = this.usuarioRepository.gerarProximaMatricula();
 
         String matricula = String.format("%08d", numero);
 
@@ -44,7 +48,7 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .collect(Collectors.toSet());
 
         Usuario usuario = Usuario.novo(
-                matricula, this.passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(),roles);
+                matricula, this.passwordEncoder.encode(dto.senha()), dto.email(), dto.celular(), dto.nome(), dto.tipoUsuario(), roles);
 
         this.usuarioRepository.save(usuario);
         this.eventPublisher.publish(new UsuarioCriadoEvento(Eventos.USUARIO_CRIADO, usuario));
@@ -72,14 +76,17 @@ public class UsuarioServiceImpl implements UsuarioService {
         Usuario usuario = this.usuarioRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
 
+        if (this.usuarioRepository.existsByEmail(dto.email())) {
+            throw new NegocioException("Email já cadastrado");
+        }
+
         usuario.atualizarDados(
                 dto.email(),
                 dto.celular(),
                 dto.nome()
         );
 
-        usuario = usuarioRepository.save(usuario);
+        usuario = this.usuarioRepository.save(usuario);
         return UsuarioResponse.with(usuario);
     }
-
 }

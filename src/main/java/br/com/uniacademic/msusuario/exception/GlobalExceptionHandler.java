@@ -23,6 +23,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
 
+    @ExceptionHandler(NegocioException.class)
+    public ResponseEntity<ErroResponse> handleNotFound(NegocioException ex){
+        ErroResponse erro = new ErroResponse(
+                LocalDateTime.now(),
+                HttpStatus.BAD_REQUEST.value(),
+                ex.getMessage()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
+    }
+
     @ExceptionHandler(TokenInvalidoException.class)
     public ResponseEntity<ErroResponse> handleRefreshToken(TokenInvalidoException ex){
         ErroResponse erro = new ErroResponse(
