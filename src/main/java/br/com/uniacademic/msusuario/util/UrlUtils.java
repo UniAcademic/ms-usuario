@@ -15,6 +15,8 @@ public final class UrlUtils {
                     .matcher(HttpMethod.POST, "/api/v1/auth/**"),
 
             PathPatternRequestMatcher.withDefaults()
+                    .matcher("/status/**"),
+            PathPatternRequestMatcher.withDefaults()
                     .matcher("/v3/api-docs/**"),
             PathPatternRequestMatcher.withDefaults()
                     .matcher("/swagger-ui/**"),

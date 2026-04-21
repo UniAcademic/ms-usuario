@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Status da Aplicação</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #22c55e;
+        }
+        .status {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .status span {
+            font-weight: bold;
+            color: #22c55e;
+        }
+        .info {
+            margin-top: 20px;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #334155;
+        }
+        .label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚀 Status da Aplicação</h1>
+
+    <div class="status">
+        Status: <span>ONLINE</span>
+    </div>
+
+    <div class="info">
+        <div class="info-item">
+            <span class="label">Ambiente</span>
+            <span th:text="${environment}">dev</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Versão</span>
+            <span th:text="${version}">1.0.0</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Aplicação</span>
+            <span th:text="${appName}">UniAcademic</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Host</span>
+            <span th:text="${host}">localhost</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Uptime</span>
+            <span th:text="${uptime}">0s</span>
+        </div>
+
+        <div class="info-item">
+            <span class="label">Data/Hora</span>
+            <span th:text="${timestamp}">--</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>
