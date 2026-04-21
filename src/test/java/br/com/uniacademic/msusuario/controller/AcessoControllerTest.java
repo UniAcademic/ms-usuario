@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.controller;
 
-import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
@@ -32,7 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = AcessoController.class
         //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
 )
-@Import(TestsConfiguration.class)
+@Import(UnitTestsConfiguration.class)
 class AcessoControllerTest {
 
     @Autowired

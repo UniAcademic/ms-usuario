@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.controller;
 
-import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -15,7 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = StatusController.class
         //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
 )
-@Import(TestsConfiguration.class)
+@Import(UnitTestsConfiguration.class)
 public class StatusControllerTest {
 
     @Autowired

@@ -3,7 +3,7 @@ package br.com.uniacademic.msusuario.controller;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
-import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.service.impl.UsuarioServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = UsuarioController.class
         //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
 )
-@Import(TestsConfiguration.class)
+@Import(UnitTestsConfiguration.class)
 public class UsuarioControllerTest {
 
     @Autowired

@@ -1,6 +1,6 @@
 package br.com.uniacademic.msusuario.controller;
 
-import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import br.com.uniacademic.msusuario.service.impl.AuthLoginServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -12,7 +12,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static br.com.uniacademic.msusuario.mock.Mock.*;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -23,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = AuthController.class
         //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
 )
-@Import(TestsConfiguration.class)
+@Import(UnitTestsConfiguration.class)
 public class AuthControllerTest {
 
     @Autowired

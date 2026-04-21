@@ -4,6 +4,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authorization.AuthorizationDeniedException;
+
+import java.nio.file.AccessDeniedException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,10 +63,23 @@ class GlobalExceptionHandlerTest {
                 new BadRequestException("Dados inválidos");
 
         ResponseEntity<ErroResponse> response =
-                handler.DandoInvalidoException(ex);
+                handler.handleDadosInvalidoException(ex);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertEquals(400, response.getBody().getStatus());
         assertEquals("Dados inválidos", response.getBody().getMensagem());
+    }
+
+    @Test
+    void deveRetornar403QuandoAccessDenied() {
+        AuthorizationDeniedException ex =
+                new AuthorizationDeniedException("Proibido");
+
+        ResponseEntity<ErroResponse> response =
+                handler.handleAuthorizationDeniedException(ex);
+
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        assertEquals(403, response.getBody().getStatus());
+        assertEquals("Acesso proibido", response.getBody().getMensagem());
     }
 }

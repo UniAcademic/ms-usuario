@@ -111,22 +111,6 @@ public class RoleServiceImplTest {
     }
 
     @Test
-    void deveBuscarTodasRolesComSucesso() {
-        when(this.roleRepository.findAll())
-                .thenReturn(ROLE_LIST_MOCK);
-
-        List<RoleResponse> response = this.roleService.buscarTodos();
-
-        verify(this.roleRepository, times(1)).findAll();
-
-        assertThat(response).isNotNull();
-        assertThat(response.get(0).id()).isEqualTo(ROLE_RESPONSE_MOCK.id());
-        assertThat(response.get(0).role()).isEqualTo(ROLE_RESPONSE_MOCK.role());
-        assertThat(response.get(0).descricao()).isEqualTo(ROLE_RESPONSE_MOCK.descricao());
-        assertThat(response).hasSize(ROLE_LIST_MOCK.size());
-    }
-
-    @Test
     void deveVincularAcessosComSucesso() {
         when(this.roleRepository.findByRole(anyString()))
                 .thenReturn(Optional.of(ROLE_MOCK));

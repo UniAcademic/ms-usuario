@@ -1,14 +1,12 @@
 package br.com.uniacademic.msusuario.service.impl;
 
 import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
-import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
 import br.com.uniacademic.msusuario.model.Role;
-import br.com.uniacademic.msusuario.model.Usuario;
 import br.com.uniacademic.msusuario.repository.AcessoRepository;
 import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.service.RoleService;
@@ -39,13 +37,6 @@ public class RoleServiceImpl implements RoleService {
                 .map(RoleResponse::with)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada")
         );
-    }
-
-    @Override
-    public List<RoleResponse> buscarTodos() {
-        return this.roleRepository.findAll().stream()
-                .map(RoleResponse::with)
-                .toList();
     }
 
     @Override

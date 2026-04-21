@@ -2,6 +2,7 @@ package br.com.uniacademic.msusuario.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -44,7 +45,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ErroResponse> DandoInvalidoException(BadRequestException ex){
+    public ResponseEntity<ErroResponse> handleDadosInvalidoException(BadRequestException ex){
         ErroResponse erro = new ErroResponse(
                 LocalDateTime.now(),
                 HttpStatus.BAD_REQUEST.value(),
@@ -53,8 +54,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
     }
 
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ResponseEntity<ErroResponse> handleAuthorizationDeniedException(AuthorizationDeniedException ex){
+        ErroResponse erro = new ErroResponse(
+                LocalDateTime.now(),
+                HttpStatus.FORBIDDEN.value(),
+                "Acesso proibido"
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(erro);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErroResponse> methodArgumentNotValidException(MethodArgumentNotValidException ex){
+    public ResponseEntity<ErroResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex){
 
         List<ErroResponse.ParametroInvalido> erros = getParametrosInvalidos(ex.getBindingResult().getFieldErrors());
 

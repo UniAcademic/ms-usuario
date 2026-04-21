@@ -2,7 +2,7 @@ package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
-import br.com.uniacademic.msusuario.config.TestsConfiguration;
+import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.service.impl.RoleServiceImpl;
@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         controllers = RoleController.class
         //excludeAutoConfiguration = { SecurityAutoConfiguration.class, SecurityFilterAutoConfiguration.class }
 )
-@Import(TestsConfiguration.class)
+@Import(UnitTestsConfiguration.class)
 public class RoleControllerTest {
 
     @Autowired
@@ -121,7 +121,7 @@ public class RoleControllerTest {
 
     @Test
     void deveBuscarTodasRolesComSucesso() throws Exception {
-        when(this.roleService.buscarTodos()).thenReturn(ROLE_RESPONSE_LIST_MOCK);
+        when(this.roleService.buscarRolesAcessos()).thenReturn(ROLE_RESPONSE_LIST_MOCK);
 
         this.mockMvc.perform(get("/api/v1/roles")
                         .contentType(MediaType.APPLICATION_JSON))
@@ -132,7 +132,7 @@ public class RoleControllerTest {
                 .andExpect(jsonPath("$.[0].role").value(ROLE_RESPONSE_MOCK.role()))
                 .andExpect(jsonPath("$.[0].descricao").value(ROLE_RESPONSE_MOCK.descricao()));
 
-        verify(this.roleService, times(1)).buscarTodos();
+        verify(this.roleService, times(1)).buscarRolesAcessos();
     }
 
     @Test
@@ -193,11 +193,10 @@ public class RoleControllerTest {
 
     @Test
     void deveBuscarRolesAcessosComSucesso() throws Exception {
-
         when(this.roleService.buscarRolesAcessos())
                 .thenReturn(ROLE_RESPONSE_LIST_MOCK);
 
-        this.mockMvc.perform(get("/api/v1/roles/acessos")
+        this.mockMvc.perform(get("/api/v1/roles")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk())
