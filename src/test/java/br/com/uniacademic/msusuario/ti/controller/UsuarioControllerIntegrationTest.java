@@ -23,13 +23,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @IntegrationTest
-@Sql(
-        scripts = {
-                "classpath:sql/cleanup.sql",
-                "classpath:sql/setup.sql"
-        },
-        executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
-)
 public class UsuarioControllerIntegrationTest extends IntegrationTestBase {
 
     @Container

@@ -18,13 +18,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @IntegrationTest
-@Sql(
-        scripts = {
-                "classpath:sql/cleanup.sql",
-                "classpath:sql/setup.sql"
-        },
-        executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
-)
 public class AuthControllerIntegrationTest extends IntegrationTestBase {
 
     @Container
