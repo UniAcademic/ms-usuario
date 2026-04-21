@@ -11,7 +11,6 @@ public interface RoleService {
 
     RoleResponse buscarPorId(String id);
     RoleResponse buscarPorRole(String role);
-    List<RoleResponse> buscarTodos();
     RoleResponse criar(CreateRoleRequest dto);
     void vincularAcessos(String role, VincularAcessosRequest dto);
 

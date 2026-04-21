@@ -12,9 +12,11 @@ import java.util.Optional;
 @Repository
 public interface RoleRepository extends JpaRepository<Role, String> {
 
+    @EntityGraph(attributePaths = "acessos")
     Optional<Role> findByRole(String role);
 
-
+    @EntityGraph(attributePaths = "acessos")
+    Optional<Role> findById(String id);
 
     @Query("""
        select distinct r
