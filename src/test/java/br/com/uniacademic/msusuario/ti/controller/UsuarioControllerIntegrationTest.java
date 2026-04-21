@@ -1,4 +1,4 @@
-package br.com.uniacademic.msusuario.ti.controller.usuario;
+package br.com.uniacademic.msusuario.ti.controller;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;

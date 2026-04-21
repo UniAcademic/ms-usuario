@@ -1,6 +1,9 @@
 package br.com.uniacademic.msusuario.ti;
 
+import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
+import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginRequest;
+import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
@@ -25,7 +28,7 @@ public abstract class IntegrationTestBase {
     @Autowired
     protected ObjectMapper objectMapper;
 
-    protected String autenticar(String matricula) throws Exception {
+    protected String autenticar(final String matricula) throws Exception {
         MvcResult result = this.mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(this.objectMapper.writeValueAsString(buildAuthLoginRequest(matricula, "Senha@123"))))
@@ -39,6 +42,20 @@ public abstract class IntegrationTestBase {
         return jsonNode.get("access_token").asText();
     }
 
+    protected String autenticarEPegarRefreshToken(final String matricula) throws Exception {
+        MvcResult result = this.mockMvc.perform(MockMvcRequestBuilders.post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(buildAuthLoginRequest(matricula, "Senha@123"))))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String response = result.getResponse().getContentAsString();
+
+        JsonNode jsonNode = this.objectMapper.readTree(response);
+
+        return jsonNode.get("refresh_token").asText();
+    }
+
     protected CreateUsuarioRequest buildCreateUsuarioRequest(String email, String celular, String nome, TipoUsuario tipoUsuario, String role) {
         return new CreateUsuarioRequest(
                 "Senha@123",
@@ -50,11 +67,23 @@ public abstract class IntegrationTestBase {
         );
     }
 
-    protected AtualizarUsuarioRequest buildAtualizarUsuarioRequest(String email, String celular, String nome) {
+    protected CreateAcessoRequest buildCreateAcessoRequest(final String acesso, final String descricao) {
+        return new CreateAcessoRequest(acesso, descricao);
+    }
+
+    protected AcessoAtualizRequest buildAcessoAtualizRequest(final String acesso, final String descricao) {
+        return new AcessoAtualizRequest(acesso, descricao);
+    }
+
+    protected AtualizarUsuarioRequest buildAtualizarUsuarioRequest(final String email, final String celular, final String nome) {
         return new AtualizarUsuarioRequest(email, celular, nome);
     }
 
     protected AuthLoginRequest buildAuthLoginRequest(final String matricula, final String senha) {
         return new AuthLoginRequest(matricula, senha);
+    }
+
+    protected RefreshTokenRequest buildRefreshTokenRequest(final String refreshToken) {
+        return new RefreshTokenRequest(refreshToken);
     }
 }
