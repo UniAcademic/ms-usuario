@@ -25,14 +25,14 @@ public final class Mock {
     public static final Pageable PAGEABLE_MOCK2 = PageRequest.of(0, 10, Sort.by("id").ascending());
 
     public static final CreateRoleRequest CREATE_ROLE_REQUEST_MOCK = new CreateRoleRequest("ADMIN", "Administrador do sistema");
-    public static final RoleResponse ROLE_RESPONSE_MOCK = new RoleResponse("90ba1407dfc3409887dfca863dd73c00", "ADMIN", "Administrador do sistema");
+    public static final RoleResponse ROLE_RESPONSE_MOCK = new RoleResponse("90ba1407dfc3409887dfca863dd73c00", "ADMIN", "Administrador do sistema",Set.of());
     public static final Role ROLE_MOCK = Role.with("90ba1407dfc3409887dfca863dd73c00", "ADMIN", "Administrador do sistema");
     public static final List<Role> ROLE_LIST_MOCK = List.of(ROLE_MOCK, ROLE_MOCK, ROLE_MOCK);
     public static final List<RoleResponse> ROLE_RESPONSE_LIST_MOCK = List.of(ROLE_RESPONSE_MOCK, ROLE_RESPONSE_MOCK, ROLE_RESPONSE_MOCK);
 
     public static VincularAcessosRequest VINCULAR_ACESSOS_REQUEST_MOCK = new VincularAcessosRequest(List.of("READ", "WRITE"));
 
-    public static final UsuarioResponse USUARIO_RESPONSE_MOCK = new UsuarioResponse("8604c7ca8e424d3490bde52245e6f20b", "00000000", "usuario@gmail.com", "81999999999", "Usuario Teste");
+    public static final UsuarioResponse USUARIO_RESPONSE_MOCK = new UsuarioResponse("8604c7ca8e424d3490bde52245e6f20b", "00000000", "usuario@gmail.com", "81999999999", "Usuario Teste",Set.of());
     public static final CreateUsuarioRequest CREATE_USUARIO_REQUEST_MOCK = new CreateUsuarioRequest("12345678", "usuario@gmail.com", "81999999999", "USUARIO", TipoUsuario.ADMINISTRADOR, Set.of(new RoleRequest("ADMIN")));
     public static final Page<UsuarioResponse> PAGE_USUARIO_MOCK = new PageImpl<>(List.of(USUARIO_RESPONSE_MOCK), PAGEABLE_MOCK, 1);
 

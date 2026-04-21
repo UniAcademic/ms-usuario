@@ -72,6 +72,10 @@ public class Role {
         this.acessos.addAll(acessos);
     }
 
+    public void setAcessos(Set<Acesso> acessos) {
+        this.acessos = acessos;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

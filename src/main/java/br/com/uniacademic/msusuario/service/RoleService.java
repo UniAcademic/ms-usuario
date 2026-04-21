@@ -16,4 +16,6 @@ public interface RoleService {
     void vincularAcessos(String role, VincularAcessosRequest dto);
 
     RoleResponse atualizarRole(String id, AtualizarRoleRequest request);
+    List<RoleResponse> buscarRolesAcessos();
+
 }

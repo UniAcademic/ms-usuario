@@ -82,4 +82,13 @@ public class RoleServiceImpl implements RoleService {
 
         return RoleResponse.with(role);
     }
+
+    @Override
+    public List<RoleResponse> buscarRolesAcessos() {
+        return this.roleRepository.buscarRolesComAcessos()
+                .stream()
+                .map(RoleResponse::with)
+                .toList();
+    }
+
 }
