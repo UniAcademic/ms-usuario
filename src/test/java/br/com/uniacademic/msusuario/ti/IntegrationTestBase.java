@@ -4,7 +4,10 @@ import br.com.uniacademic.msusuario.controller.dto.acesso.AcessoAtualizRequest;
 import br.com.uniacademic.msusuario.controller.dto.acesso.CreateAcessoRequest;
 import br.com.uniacademic.msusuario.controller.dto.auth.AuthLoginRequest;
 import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
@@ -16,6 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import java.util.List;
 import java.util.Set;
 
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -75,6 +79,14 @@ public abstract class IntegrationTestBase {
         return new AcessoAtualizRequest(acesso, descricao);
     }
 
+    protected CreateRoleRequest buildCreateRoleRequest(final String role, final String descricao) {
+        return new CreateRoleRequest(role, descricao);
+    }
+
+    protected AtualizarRoleRequest buildAtualizarRoleRequest(final String role, final String descricao) {
+        return new AtualizarRoleRequest(role, descricao);
+    }
+
     protected AtualizarUsuarioRequest buildAtualizarUsuarioRequest(final String email, final String celular, final String nome) {
         return new AtualizarUsuarioRequest(email, celular, nome);
     }
@@ -85,5 +97,9 @@ public abstract class IntegrationTestBase {
 
     protected RefreshTokenRequest buildRefreshTokenRequest(final String refreshToken) {
         return new RefreshTokenRequest(refreshToken);
+    }
+
+    protected VincularAcessosRequest buildVincularAcessosRequest(final String role) {
+        return new VincularAcessosRequest(List.of(role));
     }
 }
