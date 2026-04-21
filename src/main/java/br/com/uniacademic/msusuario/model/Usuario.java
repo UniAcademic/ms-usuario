@@ -5,6 +5,7 @@ import br.com.uniacademic.msusuario.util.IdUtils;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -60,9 +61,16 @@ public class Usuario {
         this.roles = roles;
     }
 
-    public Usuario(String number, String number1, String number2, String mail, String number3, String nome) {
+    public Usuario(String id, String matricula, String senha,
+                   String email, String celular, String nome) {
+        this.id = id;
+        this.matricula = matricula;
+        this.senha = senha;
+        this.email = email;
+        this.celular = celular;
+        this.nome = nome;
+        this.roles = new HashSet<>();
     }
-
     public static Usuario novo(
             final String matricula,
             final String senha,
@@ -122,6 +130,10 @@ public class Usuario {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
     }
 
     public void setId(String id) {

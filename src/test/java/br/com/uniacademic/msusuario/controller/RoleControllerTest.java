@@ -191,4 +191,23 @@ public class RoleControllerTest {
                 .atualizarRole(anyString(), any());
     }
 
+    @Test
+    void deveBuscarRolesAcessosComSucesso() throws Exception {
+
+        when(this.roleService.buscarRolesAcessos())
+                .thenReturn(ROLE_RESPONSE_LIST_MOCK);
+
+        this.mockMvc.perform(get("/api/v1/roles/acessos")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(3)))
+                .andExpect(jsonPath("$[0].id").value(ROLE_RESPONSE_MOCK.id()))
+                .andExpect(jsonPath("$[0].role").value(ROLE_RESPONSE_MOCK.role()))
+                .andExpect(jsonPath("$[0].descricao").value(ROLE_RESPONSE_MOCK.descricao()));
+
+        verify(this.roleService, times(1))
+                .buscarRolesAcessos();
+    }
+
 }
