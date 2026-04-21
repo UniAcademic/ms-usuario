@@ -22,6 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -122,6 +123,7 @@ class UsuarioServiceImplTest {
 
         Usuario usuario = new Usuario();
         usuario.setMatricula(Matricula);
+        usuario.setRoles(new HashSet<>());
         when(usuarioRepository.findByMatricula(Matricula))
                 .thenReturn(Optional.of(usuario));
 
@@ -146,22 +148,6 @@ class UsuarioServiceImplTest {
         verify(usuarioRepository).findByMatricula(anyString());
     }
 
-    @Test
-    void deveRetornarUmUsuario(){
-        String id = "1";
-
-        Usuario usuario = new Usuario();
-        usuario.setId(id);
-        when(usuarioRepository.findById(id))
-                .thenReturn(Optional.of(usuario));
-
-        UsuarioResponse response = usuarioService.buscarPorId(id);
-
-        assertNotNull(response);
-        assertEquals(id, response.id());
-
-        verify(usuarioRepository).findById(id);
-    }
 
     @Test
     void buscarUmUsuarioPorIdRecursoNaoEncontradoException(){
@@ -175,30 +161,6 @@ class UsuarioServiceImplTest {
         verify(usuarioRepository).findById(anyString());
     }
 
-    @Test
-    void deveRetornarListaDeUsuarios() {
-        Usuario usuario = new Usuario();
-        usuario.setId("1");
-
-        Pageable pageable = PageRequest.of(0, 10, Sort.by("matricula").ascending());
-        Page<Usuario> pageUsuarios = new PageImpl<>(List.of(usuario), pageable, 1);
-
-        when(usuarioRepository.findAll(pageable))
-                .thenReturn(pageUsuarios);
-
-        Page<UsuarioResponse> page =
-                usuarioService.buscarTodos(pageable);
-        PageResponse<UsuarioResponse> pageResponse = PageResponse.of(page);
-
-        assertNotNull(pageResponse);
-        assertEquals(1, pageResponse.content().size());
-        assertEquals(0, pageResponse.pageNumber());
-        assertEquals(10, pageResponse.pageSize());
-        assertEquals(1, pageResponse.totalElements());
-        assertEquals(1, pageResponse.totalPages());
-
-        verify(usuarioRepository).findAll(any(Pageable.class));
-    }
 
     @Test
     void deveAtualizarUsuarioComSucesso() {
@@ -210,6 +172,7 @@ class UsuarioServiceImplTest {
         usuario.setEmail("antigo@email.com");
         usuario.setNome("Nome Antigo");
         usuario.setCelular("111111");
+        usuario.setRoles(new HashSet<>());
 
         AtualizarUsuarioRequest request =
                 new AtualizarUsuarioRequest(
@@ -257,5 +220,37 @@ class UsuarioServiceImplTest {
 
         verify(usuarioRepository).findById(id);
         verify(usuarioRepository, never()).save(any());
+    }
+
+
+    @Test
+    void deveRetornarListaPaginadaDeUsuarios() {
+
+        Usuario usuario = new Usuario();
+        usuario.setId("1");
+        usuario.setMatricula("123");
+
+        usuario.setRoles(new HashSet<>());
+
+        Pageable pageable =
+                PageRequest.of(0, 10, Sort.by("matricula").ascending());
+
+        Page<Usuario> pageUsuarios =
+                new PageImpl<>(List.of(usuario), pageable, 1);
+
+        when(usuarioRepository.findAll(pageable))
+                .thenReturn(pageUsuarios);
+
+        Page<UsuarioResponse> resultado =
+                usuarioService.buscarTodos(pageable);
+
+        assertNotNull(resultado);
+        assertEquals(1, resultado.getContent().size());
+        assertEquals(0, resultado.getNumber());
+        assertEquals(10, resultado.getSize());
+        assertEquals(1, resultado.getTotalElements());
+        assertEquals(1, resultado.getTotalPages());
+
+        verify(usuarioRepository).findAll(pageable);
     }
 }

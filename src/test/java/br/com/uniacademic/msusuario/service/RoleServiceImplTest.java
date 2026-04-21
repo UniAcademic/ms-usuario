@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -192,5 +193,26 @@ public class RoleServiceImplTest {
 
         assertThat(response.role()).isEqualTo("ADMIN_ATUALIZADO");
         assertThat(response.descricao()).isEqualTo("Nova descrição");
+    }
+
+    @Test
+    void deveBuscarRolesComAcessosComSucesso() {
+
+        Role role = Role.novo("ADMIN", "Administrador");
+        role.setAcessos(new HashSet<>());
+
+        when(roleRepository.buscarRolesComAcessos())
+                .thenReturn(List.of(role));
+
+        List<RoleResponse> response =
+                roleService.buscarRolesAcessos();
+
+        assertThat(response).isNotNull();
+        assertThat(response).hasSize(1);
+        assertThat(response.get(0).role()).isEqualTo("ADMIN");
+        assertThat(response.get(0).descricao()).isEqualTo("Administrador");
+
+        verify(roleRepository, times(1))
+                .buscarRolesComAcessos();
     }
 }

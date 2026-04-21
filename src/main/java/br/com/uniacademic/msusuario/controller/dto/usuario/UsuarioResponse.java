@@ -1,5 +1,6 @@
 package br.com.uniacademic.msusuario.controller.dto.usuario;
 
+import br.com.uniacademic.msusuario.controller.dto.role.RoleAcessoResponse;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
 import br.com.uniacademic.msusuario.model.Usuario;
 
@@ -12,7 +13,7 @@ public record UsuarioResponse(
         String email,
         String celular,
         String nome,
-        Set<RoleResponse> roles
+        Set<RoleAcessoResponse> roles
 
 ) {
 
@@ -25,7 +26,7 @@ public record UsuarioResponse(
                 usuario.getNome(),
                 usuario.getRoles()
                         .stream()
-                        .map(RoleResponse::with)
+                        .map(RoleAcessoResponse::with)
                         .collect(Collectors.toSet())
         );
     }
