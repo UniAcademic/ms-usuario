@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.controller;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
+import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioFiltro;
 import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
@@ -145,7 +146,7 @@ public class UsuarioControllerTest {
 
     @Test
     void deveBuscarTodosUsuariosComSucesso() throws Exception{
-        when(this.usuarioService.buscarTodos(PAGEABLE_MOCK))
+        when(this.usuarioService.buscarTodos(new UsuarioFiltro(null, null, null),PAGEABLE_MOCK))
                 .thenReturn(PAGE_USUARIO_MOCK);
 
         this.mockMvc.perform(get("/api/v1/usuarios")
@@ -159,7 +160,7 @@ public class UsuarioControllerTest {
                 .andExpect(jsonPath("$.content[0].celular").value(USUARIO_RESPONSE_MOCK.celular()))
                 .andExpect(jsonPath("$.content[0].nome").value(USUARIO_RESPONSE_MOCK.nome()));
 
-        verify(this.usuarioService, times(1)).buscarTodos(any(Pageable.class));
+        verify(this.usuarioService, times(1)).buscarTodos(any(UsuarioFiltro.class), any(Pageable.class));
     }
 
     @Test

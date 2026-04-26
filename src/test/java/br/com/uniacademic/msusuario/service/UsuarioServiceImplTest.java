@@ -2,6 +2,7 @@ package br.com.uniacademic.msusuario.service;
 
 import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
+import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioFiltro;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
 import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
@@ -77,7 +78,7 @@ class UsuarioServiceImplTest {
                         Set.of(roleRequest)
                 );
 
-      UsuarioResponse response = usuarioService.criar(dto);
+        UsuarioResponse response = usuarioService.criar(dto);
         assertNotNull(response);
         assertEquals("00000001", response.matricula());
 
@@ -145,7 +146,7 @@ class UsuarioServiceImplTest {
     }
 
     @Test
-    void deveRetornarUmUsuarioPelaMatricular(){
+    void deveRetornarUmUsuarioPelaMatricular() {
 
         String Matricula = "1123";
 
@@ -165,7 +166,7 @@ class UsuarioServiceImplTest {
     }
 
     @Test
-    void buscarUmUsuarioPorMatriculaRecursoNaoEncontradoException(){
+    void buscarUmUsuarioPorMatriculaRecursoNaoEncontradoException() {
         when(usuarioRepository.findByMatricula(anyString()))
                 .thenReturn(Optional.empty());
 
@@ -178,7 +179,7 @@ class UsuarioServiceImplTest {
 
 
     @Test
-    void buscarUmUsuarioPorIdRecursoNaoEncontradoException(){
+    void buscarUmUsuarioPorIdRecursoNaoEncontradoException() {
         when(usuarioRepository.findById(anyString()))
                 .thenReturn(Optional.empty());
 
@@ -290,6 +291,8 @@ class UsuarioServiceImplTest {
 
         usuario.setRoles(new HashSet<>());
 
+        UsuarioFiltro usuarioFiltro = new UsuarioFiltro(null, null, null);
+
         Pageable pageable =
                 PageRequest.of(0, 10, Sort.by("matricula").ascending());
 
@@ -300,7 +303,7 @@ class UsuarioServiceImplTest {
                 .thenReturn(pageUsuarios);
 
         Page<UsuarioResponse> resultado =
-                usuarioService.buscarTodos(pageable);
+                usuarioService.buscarTodos(usuarioFiltro, pageable);
 
         assertNotNull(resultado);
         assertEquals(1, resultado.getContent().size());
