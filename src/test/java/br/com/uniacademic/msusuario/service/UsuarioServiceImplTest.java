@@ -15,6 +15,7 @@ import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
 import br.com.uniacademic.msusuario.queue.publisher.EventPublisher;
 import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.repository.UsuarioRepository;
+import br.com.uniacademic.msusuario.repository.specification.UsuarioSpecification;
 import br.com.uniacademic.msusuario.service.impl.UsuarioServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,6 +23,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.HashSet;
@@ -299,7 +301,7 @@ class UsuarioServiceImplTest {
         Page<Usuario> pageUsuarios =
                 new PageImpl<>(List.of(usuario), pageable, 1);
 
-        when(usuarioRepository.findAll(pageable))
+        when(usuarioRepository.findAll(any(Specification.class), eq(pageable)))
                 .thenReturn(pageUsuarios);
 
         Page<UsuarioResponse> resultado =
@@ -312,6 +314,6 @@ class UsuarioServiceImplTest {
         assertEquals(1, resultado.getTotalElements());
         assertEquals(1, resultado.getTotalPages());
 
-        verify(usuarioRepository).findAll(pageable);
+        verify(usuarioRepository).findAll(any(Specification.class), eq(pageable));
     }
 }
