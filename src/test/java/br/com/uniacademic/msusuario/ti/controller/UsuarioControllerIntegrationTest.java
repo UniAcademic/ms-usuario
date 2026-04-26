@@ -191,7 +191,7 @@ public class UsuarioControllerIntegrationTest extends IntegrationTestBase {
     @Test
     void deveAtualizarUsuarioComSucessoERetornar200() throws Exception {
         AtualizarUsuarioRequest atualizarUsuarioRequest = buildAtualizarUsuarioRequest(
-                "mariaAtualizacao@uniacademic.com", "1111111111", "Aluna Teste Atualizado"
+                "mariaAtualizacao@uniacademic.com", "81989893845", "Aluna Teste Atualizado"
         );
 
         this.mockMvc.perform(patch("/api/v1/usuarios/abcdef1234567890fedcba0987654321")
@@ -230,7 +230,7 @@ public class UsuarioControllerIntegrationTest extends IntegrationTestBase {
     @Test
     void deveValidarEmailEmAtualizarRequestERetornarNegocioException() throws Exception {
         AtualizarUsuarioRequest atualizarUsuarioRequest = buildAtualizarUsuarioRequest(
-                "joao@uniacademic.com", "1111111111", "Aluna Teste Atualizado"
+                "joao@uniacademic.com", "81989893845", "Aluna Teste Atualizado"
         );
 
         this.mockMvc.perform(patch("/api/v1/usuarios/abcdef1234567890fedcba0987654321")

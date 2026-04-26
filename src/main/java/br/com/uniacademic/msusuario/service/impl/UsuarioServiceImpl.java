@@ -1,6 +1,7 @@
 package br.com.uniacademic.msusuario.service.impl;
 
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
+import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioFiltro;
 import br.com.uniacademic.msusuario.exception.BadRequestException;
 import br.com.uniacademic.msusuario.exception.NegocioException;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
@@ -13,6 +14,7 @@ import br.com.uniacademic.msusuario.queue.events.UsuarioCriadoEvento;
 import br.com.uniacademic.msusuario.queue.publisher.EventPublisher;
 import br.com.uniacademic.msusuario.repository.RoleRepository;
 import br.com.uniacademic.msusuario.repository.UsuarioRepository;
+import br.com.uniacademic.msusuario.repository.specification.UsuarioSpecification;
 import br.com.uniacademic.msusuario.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,6 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -67,8 +70,8 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
     }
 
-    public Page<UsuarioResponse> buscarTodos(final Pageable pageable) {
-        return this.usuarioRepository.findAll(pageable)
+    public Page<UsuarioResponse> buscarTodos(UsuarioFiltro usuarioFiltro, final Pageable pageable) {
+        return this.usuarioRepository.findAll(UsuarioSpecification.filtrar(usuarioFiltro), pageable)
                 .map(UsuarioResponse::with);
     }
 
@@ -76,8 +79,10 @@ public class UsuarioServiceImpl implements UsuarioService {
         Usuario usuario = this.usuarioRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
 
-        if (this.usuarioRepository.existsByEmail(dto.email())) {
-            throw new NegocioException("Email já cadastrado");
+        if (dto.email() != null && !dto.email().equals(usuario.getEmail())) {
+            if (this.usuarioRepository.existsByEmail(dto.email())) {
+                throw new NegocioException("Email já cadastrado");
+            }
         }
 
         usuario.atualizarDados(

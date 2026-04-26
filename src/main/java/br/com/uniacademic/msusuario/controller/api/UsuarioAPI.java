@@ -3,13 +3,16 @@ package br.com.uniacademic.msusuario.controller.api;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.PageResponse;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
+import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioFiltro;
 import br.com.uniacademic.msusuario.controller.dto.usuario.UsuarioResponse;
+import br.com.uniacademic.msusuario.model.Usuario;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -17,6 +20,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Tag(name = "Usuario", description = "Gerenciamento de usuarios do sistema")
 @RequestMapping("/api/v1/usuarios")
@@ -80,8 +85,8 @@ public interface UsuarioAPI {
     @PreAuthorize("hasAuthority('SCOPE_USUARIO:CONSULTAR')")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<PageResponse<UsuarioResponse>> buscarTodos(
-            @PageableDefault(size = 10, sort = "matricula", direction = Sort.Direction.ASC) Pageable pageable
-    );
+            @ParameterObject UsuarioFiltro usuarioFiltro,
+            @PageableDefault(size = 10, sort = "matricula", direction = Sort.Direction.ASC) Pageable pageable);
 
     @Operation(
             summary = "Buscar usuário por ID",
