@@ -41,7 +41,7 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public RoleResponse criar(final CreateRoleRequest dto) {
-        Role role = Role.novo(dto.role(), dto.descricao());
+        Role role = Role.novo(dto.role().toUpperCase(), dto.descricao());
         return RoleResponse.with(this.roleRepository.save(role));
     }
 

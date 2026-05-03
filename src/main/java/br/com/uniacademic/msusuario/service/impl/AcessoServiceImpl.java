@@ -12,8 +12,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class AcessoServiceImpl implements AcessoService {
@@ -44,7 +42,7 @@ public class AcessoServiceImpl implements AcessoService {
 
     @Override
     public AcessoResponse criar(final CreateAcessoRequest dto) {
-        Acesso acesso = Acesso.novo(dto.acesso(), dto.descricao());
+        Acesso acesso = Acesso.novo(dto.acesso().toUpperCase(), dto.descricao());
         return AcessoResponse.with(this.acessoRepository.save(acesso));
     }
 
@@ -61,6 +59,4 @@ public class AcessoServiceImpl implements AcessoService {
         acesso = acessoRepository.save(acesso);
         return AcessoResponse.with(acesso);
     }
-
-
 }
