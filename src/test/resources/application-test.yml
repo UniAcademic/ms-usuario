@@ -30,5 +30,8 @@ uc:
       expiration-time: 604800000
       cleanup-cron: "0 0 0 * * *"
   rabbitmq:
-    exchange: ms-usuario-exchange
-    routing-key: ms-usuario-routingkey
+    ms-usuario:
+      exchange: exchange
+      routing-key: routingkey
+    ms-tipo-usuario:
+      queue: queue

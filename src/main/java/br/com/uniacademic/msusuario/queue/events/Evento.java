@@ -1,11 +1,13 @@
 package br.com.uniacademic.msusuario.queue.events;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-@AllArgsConstructor
 @Getter
 public class Evento {
 
-    private final String event;
+    private String event;
+
+    public Evento(final String event) {
+        this.event = event;
+    }
 }
