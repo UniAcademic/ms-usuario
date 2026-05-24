@@ -3,7 +3,7 @@ package br.com.uniacademic.msusuario.controller.api;
 import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
-import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularDesvincularAcessosRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -69,7 +69,16 @@ public interface RoleAPI {
     )
     @PreAuthorize("hasAuthority('SCOPE_ROLE:VINCULAR')")
     @PatchMapping("/{role}/acessos")
-    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody @Valid VincularAcessosRequest acessos);
+    ResponseEntity<Void> vincularAcesso(@PathVariable String role, @RequestBody @Valid VincularDesvincularAcessosRequest acessos);
+
+    @Operation(summary = "Desvincula acessos de uma role.", description = "Desvincula acessos de uma role no sistema.",
+            responses = {
+                    @ApiResponse(responseCode = "204", description = "Acessos desvinculados com sucesso.")
+            }
+    )
+    @PreAuthorize("hasAuthority('SCOPE_ROLE:DESVINCULAR')")
+    @DeleteMapping("/{role}/acessos")
+    ResponseEntity<Void> desvincularAcessos(@PathVariable String role, @RequestBody @Valid VincularDesvincularAcessosRequest acessos);
 
     @Operation(summary = "Atualiza uma role")
     @PreAuthorize("hasAuthority('SCOPE_ROLE:ATUZALIZAR')")

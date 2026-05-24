@@ -152,6 +152,57 @@ public class RoleServiceImplTest {
         verify(this.roleRepository, times(1)).findByRole(anyString());
         verify(this.acessoRepository, times(1)).findByAcesso(anyString());
     }
+
+    @Test
+    void deveDesvincularAcessosComSucesso() {
+        Acesso read = Acesso.with("f29a1700caa14050a4d165d66ef8d681","READ" ,"READ DESCRICAO");
+        Acesso write = Acesso.with("4d5e841ede2a4099bc91fbdd6f58e131","WRITE" ,"WRITE DESCRICAO");
+        Role role = Role.with("90ba1407dfc3409887dfca863dd73c00", "ADMIN", "Administrador do sistema");
+        role.adicionarAcessos(List.of(read, write));
+
+        when(this.roleRepository.findByRole(anyString()))
+                .thenReturn(Optional.of(role));
+        when(this.acessoRepository.findByAcesso("READ"))
+                .thenReturn(Optional.of(read));
+        when(this.acessoRepository.findByAcesso("WRITE"))
+                .thenReturn(Optional.of(write));
+
+        this.roleService.desvincularAcessos("ADMIN", VINCULAR_ACESSOS_REQUEST_MOCK);
+
+        verify(this.roleRepository, times(1)).findByRole(anyString());
+        verify(this.acessoRepository, times(2)).findByAcesso(anyString());
+        verify(this.roleRepository, times(1)).save(role);
+        assertThat(role.getAcessos()).isEmpty();
+    }
+
+    @Test
+    void desvincularAcessosComErroRoleNaoEncontrada() {
+        when(this.roleRepository.findByRole(anyString()))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> this.roleService.desvincularAcessos("ADMIN", VINCULAR_ACESSOS_REQUEST_MOCK))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("Role não encontrada");
+
+        verify(this.roleRepository, times(1)).findByRole(anyString());
+        verify(this.acessoRepository, never()).findByAcesso(anyString());
+    }
+
+    @Test
+    void desvincularAcessosComErroAcessoNaoEncontrada() {
+        when(this.roleRepository.findByRole(anyString()))
+                .thenReturn(Optional.of(ROLE_MOCK));
+        when(this.acessoRepository.findByAcesso("READ"))
+                .thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> this.roleService.desvincularAcessos("ADMIN", VINCULAR_ACESSOS_REQUEST_MOCK))
+                .isInstanceOf(RecursoNaoEncontradoException.class)
+                .hasMessage("Acesso não encontrado:" + "READ");
+
+        verify(this.roleRepository, times(1)).findByRole(anyString());
+        verify(this.acessoRepository, times(1)).findByAcesso(anyString());
+    }
+
     @Test
     void deveAtualizarRoleComSucesso() {
 

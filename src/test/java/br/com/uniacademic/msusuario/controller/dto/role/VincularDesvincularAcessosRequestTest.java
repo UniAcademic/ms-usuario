@@ -6,14 +6,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class VincularAcessosRequestTest {
+public class VincularDesvincularAcessosRequestTest {
 
 
     @Test
     void TestDeVincularAcessosRequest(){
         List<String> acessos = List.of("Read", "White","DELETE");
 
-        VincularAcessosRequest  request =  new VincularAcessosRequest(acessos);
+        VincularDesvincularAcessosRequest request =  new VincularDesvincularAcessosRequest(acessos);
 
         assertEquals(acessos, request.acessos());
 
