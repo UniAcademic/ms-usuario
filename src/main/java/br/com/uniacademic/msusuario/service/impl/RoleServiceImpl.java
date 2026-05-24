@@ -4,7 +4,7 @@ import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleResponse;
-import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularDesvincularAcessosRequest;
 import br.com.uniacademic.msusuario.model.Acesso;
 import br.com.uniacademic.msusuario.model.Role;
 import br.com.uniacademic.msusuario.repository.AcessoRepository;
@@ -47,7 +47,7 @@ public class RoleServiceImpl implements RoleService {
 
     @Transactional
     @Override
-    public void vincularAcessos(final String roleInput, VincularAcessosRequest dto) {
+    public void vincularAcessos(final String roleInput, VincularDesvincularAcessosRequest dto) {
         Role role = this.roleRepository.findByRole(roleInput.toUpperCase())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada"));
         List<Acesso> acessos = dto.acessos().stream()
@@ -56,6 +56,20 @@ public class RoleServiceImpl implements RoleService {
                 .toList();
 
         role.adicionarAcessos(acessos);
+        this.roleRepository.save(role);
+    }
+
+    @Transactional
+    @Override
+    public void desvincularAcessos(final String roleInput, VincularDesvincularAcessosRequest dto) {
+        Role role = this.roleRepository.findByRole(roleInput.toUpperCase())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Role não encontrada"));
+        List<Acesso> acessos = dto.acessos().stream()
+                .map(acesso -> this.acessoRepository.findByAcesso(acesso.toUpperCase())
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Acesso não encontrado:" + acesso)))
+                .toList();
+
+        role.removerAcessos(acessos);
         this.roleRepository.save(role);
     }
 

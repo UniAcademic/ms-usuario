@@ -7,7 +7,7 @@ import br.com.uniacademic.msusuario.controller.dto.auth.RefreshTokenRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
 import br.com.uniacademic.msusuario.controller.dto.role.RoleRequest;
-import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularDesvincularAcessosRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.AtualizarUsuarioRequest;
 import br.com.uniacademic.msusuario.controller.dto.usuario.CreateUsuarioRequest;
 import br.com.uniacademic.msusuario.model.enums.TipoUsuario;
@@ -99,7 +99,7 @@ public abstract class IntegrationTestBase {
         return new RefreshTokenRequest(refreshToken);
     }
 
-    protected VincularAcessosRequest buildVincularAcessosRequest(final String role) {
-        return new VincularAcessosRequest(List.of(role));
+    protected VincularDesvincularAcessosRequest buildVincularAcessosRequest(final String role) {
+        return new VincularDesvincularAcessosRequest(List.of(role));
     }
 }

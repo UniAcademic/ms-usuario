@@ -72,6 +72,10 @@ public class Role {
         this.acessos.addAll(acessos);
     }
 
+    public void removerAcessos(final List<Acesso> acessos) {
+        this.acessos.removeAll(acessos);
+    }
+
     public void setAcessos(Set<Acesso> acessos) {
         this.acessos = acessos;
     }

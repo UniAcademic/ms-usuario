@@ -4,7 +4,7 @@ import br.com.uniacademic.msusuario.controller.dto.role.AtualizarRoleRequest;
 import br.com.uniacademic.msusuario.exception.RecursoNaoEncontradoException;
 import br.com.uniacademic.msusuario.config.UnitTestsConfiguration;
 import br.com.uniacademic.msusuario.controller.dto.role.CreateRoleRequest;
-import br.com.uniacademic.msusuario.controller.dto.role.VincularAcessosRequest;
+import br.com.uniacademic.msusuario.controller.dto.role.VincularDesvincularAcessosRequest;
 import br.com.uniacademic.msusuario.service.impl.RoleServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -137,7 +137,7 @@ public class RoleControllerTest {
 
     @Test
     void deveVincularAcessosComSucesso() throws Exception {
-        doNothing().when(this.roleService).vincularAcessos(anyString(), any(VincularAcessosRequest.class));
+        doNothing().when(this.roleService).vincularAcessos(anyString(), any(VincularDesvincularAcessosRequest.class));
 
         this.mockMvc.perform(patch("/api/v1/roles/ADMIN/acessos")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -145,13 +145,13 @@ public class RoleControllerTest {
                 .andDo(print())
                 .andExpect(status().isNoContent());
 
-        verify(this.roleService, times(1)).vincularAcessos(anyString() ,any(VincularAcessosRequest.class));
+        verify(this.roleService, times(1)).vincularAcessos(anyString() ,any(VincularDesvincularAcessosRequest.class));
     }
 
     @Test
     void vincularAcessosRecursoNaoEncontradoException() throws Exception {
         doThrow(new RecursoNaoEncontradoException("Role não encontrada"))
-                .when(this.roleService).vincularAcessos(anyString(), any(VincularAcessosRequest.class));
+                .when(this.roleService).vincularAcessos(anyString(), any(VincularDesvincularAcessosRequest.class));
 
         this.mockMvc.perform(patch("/api/v1/roles/ADMIN/acessos")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -161,7 +161,36 @@ public class RoleControllerTest {
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.mensagem").value("Role não encontrada"));
 
-        verify(this.roleService, times(1)).vincularAcessos(anyString() ,any(VincularAcessosRequest.class));
+        verify(this.roleService, times(1)).vincularAcessos(anyString() ,any(VincularDesvincularAcessosRequest.class));
+    }
+
+    @Test
+    void deveDesvincularAcessosComSucesso() throws Exception {
+        doNothing().when(this.roleService).desvincularAcessos(anyString(), any(VincularDesvincularAcessosRequest.class));
+
+        this.mockMvc.perform(delete("/api/v1/roles/ADMIN/acessos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(VINCULAR_ACESSOS_REQUEST_MOCK)))
+                .andDo(print())
+                .andExpect(status().isNoContent());
+
+        verify(this.roleService, times(1)).desvincularAcessos(anyString() ,any(VincularDesvincularAcessosRequest.class));
+    }
+
+    @Test
+    void desvincularAcessosRecursoNaoEncontradoException() throws Exception {
+        doThrow(new RecursoNaoEncontradoException("Role não encontrada"))
+                .when(this.roleService).desvincularAcessos(anyString(), any(VincularDesvincularAcessosRequest.class));
+
+        this.mockMvc.perform(delete("/api/v1/roles/ADMIN/acessos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(this.objectMapper.writeValueAsString(VINCULAR_ACESSOS_REQUEST_MOCK)))
+                .andDo(print())
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.mensagem").value("Role não encontrada"));
+
+        verify(this.roleService, times(1)).desvincularAcessos(anyString() ,any(VincularDesvincularAcessosRequest.class));
     }
 
     @Test
