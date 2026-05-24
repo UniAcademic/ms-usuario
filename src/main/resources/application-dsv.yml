@@ -13,8 +13,8 @@ spring:
       #idle-timeout: 300000
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: none
+    show-sql: false
   rabbitmq:
     host: ${RABBITMQ_HOST}
     port: 5672
@@ -31,5 +31,8 @@ uc:
       expiration-time: 604800000
       cleanup-cron: "0 0 0 * * *"
   rabbitmq:
-    exchange:  ms-usuario-exchange
-    routing-key: ms-usuario-routingkey
+    ms-usuario:
+      exchange:  ms-usuario-exchange
+      routing-key: ms-usuario-routingkey
+    ms-tipo-usuario:
+      queue: ms-tipo-usuario-queue

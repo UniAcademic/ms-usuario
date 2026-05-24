@@ -10,10 +10,10 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class RabbitEventPublisher implements EventPublisher {
 
-    @Value("${uc.rabbitmq.exchange}")
+    @Value("${uc.rabbitmq.ms-usuario.exchange}")
     private String exchange;
 
-    @Value("${uc.rabbitmq.routing-key}")
+    @Value("${uc.rabbitmq.ms-usuario.routing-key}")
     private String routingKey;
 
     private final RabbitOperations ops;
